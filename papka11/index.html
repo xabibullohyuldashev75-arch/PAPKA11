@@ -1,0 +1,4621 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VYBE — Every Video. Every Story. One Place.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       VYBE DESIGN SYSTEM — LIGHT & DARK TOKENS, TYPOGRAPHY, MOTION & LAYOUT
+       ========================================================================= */
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --header-h: 60px;
+      --sidebar-w: 240px;
+      --sidebar-collapsed-w: 76px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --radius-pill: 9999px;
+      --transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
+      --transition-med: 240ms cubic-bezier(0.2, 0, 0, 1);
+      --accent-primary: #ff3b5c;
+      --accent-primary-hover: #e02848;
+      --accent-secondary: #6366f1;
+      --accent-gradient: linear-gradient(135deg, #ff3b5c 0%, #6366f1 100%);
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0b0d13;
+      --bg-elevated: #121622;
+      --bg-surface: #181d2d;
+      --bg-hover: #22293e;
+      --bg-chip: #1c2235;
+      --bg-chip-active: #f8fafc;
+      --text-chip-active: #0b0d13;
+      --text-primary: #f8fafc;
+      --text-secondary: #9aa5be;
+      --text-muted: #69748d;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    [data-theme="light"] {
+      --bg-app: #f7f8fc;
+      --bg-elevated: #ffffff;
+      --bg-surface: #ffffff;
+      --bg-hover: #eef1f8;
+      --bg-chip: #ebeff7;
+      --bg-chip-active: #0f172a;
+      --text-chip-active: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --shadow-card: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --shadow-float: 0 14px 36px rgba(15, 23, 42, 0.14);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.45;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    img, video, iframe {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: var(--radius-pill);
+    }
+
+    /* =========================================================================
+       STICKY HEADER
+       ========================================================================= */
+    .vybe-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 16px;
+      z-index: 200;
+      backdrop-filter: blur(14px);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      transition: background var(--transition-fast), transform var(--transition-fast);
+      position: relative;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px;
+      border-radius: var(--radius-md);
+      transition: opacity var(--transition-fast);
+    }
+
+    .brand-logo:hover {
+      opacity: 0.92;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-gradient);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 14px rgba(255, 59, 92, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark {
+      font-weight: 800;
+      font-size: 1.18rem;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-pill {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-chip);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .header-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 1;
+      max-width: 640px;
+      position: relative;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      height: 40px;
+      background: var(--bg-app);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent-secondary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16);
+    }
+
+    .search-input {
+      flex: 1;
+      height: 100%;
+      border: none;
+      background: transparent;
+      padding: 0 16px;
+      font-size: 0.92rem;
+      outline: none;
+      min-width: 0;
+    }
+
+    .search-clear-btn {
+      padding: 0 10px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    .search-clear-btn.visible {
+      display: inline-flex;
+    }
+
+    .search-submit-btn {
+      height: 100%;
+      padding: 0 18px;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      transition: background var(--transition-fast);
+    }
+
+    .search-submit-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    /* Search Autocomplete Dropdown */
+    .search-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 48px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-float);
+      padding: 8px;
+      display: none;
+      z-index: 300;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .search-dropdown.open {
+      display: block;
+    }
+
+    .search-dd-section-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-dd-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      text-align: left;
+      font-size: 0.88rem;
+      transition: background var(--transition-fast);
+    }
+
+    .search-dd-item:hover {
+      background: var(--bg-hover);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .notif-badge-dot {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-primary);
+      color: #ffffff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 4px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: background var(--transition-fast);
+    }
+
+    .avatar-chip:hover {
+      background: var(--bg-hover);
+    }
+
+    .avatar-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-pill);
+      object-fit: cover;
+      background: var(--accent-gradient);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       SIDEBAR NAVIGATION & MOBILE DRAWER
+       ========================================================================= */
+    .app-shell {
+      display: flex;
+      padding-top: var(--header-h);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-elevated);
+      border-right: 1px solid var(--border-subtle);
+      overflow-y: auto;
+      padding: 12px 10px 28px;
+      transition: width var(--transition-med), transform var(--transition-med);
+      z-index: 150;
+    }
+
+    .sidebar.collapsed {
+      width: var(--sidebar-collapsed-w);
+      padding: 12px 8px 24px;
+    }
+
+    .sidebar-section {
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 6px;
+    }
+
+    .sidebar-section:last-child {
+      border-bottom: none;
+    }
+
+    .sidebar-heading {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 6px 12px;
+    }
+
+    .sidebar.collapsed .sidebar-heading {
+      display: none;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background var(--transition-fast), color var(--transition-fast);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .sidebar.collapsed .nav-item {
+      justify-content: center;
+      padding: 12px 6px;
+      gap: 0;
+    }
+
+    .sidebar.collapsed .nav-label {
+      display: none;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .nav-item.active .nav-icon {
+      color: var(--accent-primary);
+    }
+
+    .nav-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 140;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    /* =========================================================================
+       MAIN CONTENT AREA
+       ========================================================================= */
+    .main-content {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      padding: 18px 22px 64px;
+      min-width: 0;
+      transition: margin-left var(--transition-med);
+    }
+
+    .main-content.expanded {
+      margin-left: var(--sidebar-collapsed-w);
+    }
+
+    .main-content.full-bleed {
+      margin-left: 0;
+      padding: 0;
+    }
+
+    /* Category Chips Bar */
+    .chips-bar {
+      position: sticky;
+      top: var(--header-h);
+      z-index: 90;
+      background: var(--bg-app);
+      padding: 10px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .chips-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-chip);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 500;
+      white-space: nowrap;
+      border: 1px solid var(--border-subtle);
+      transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .chip-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .chip-btn.active {
+      background: var(--bg-chip-active);
+      color: var(--text-chip-active);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    /* Section Headers & Grid */
+    .section-block {
+      margin-bottom: 32px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px 16px;
+    }
+
+    /* Video Card */
+    .video-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-radius: var(--radius-md);
+      transition: transform var(--transition-fast);
+      position: relative;
+    }
+
+    .video-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+    }
+
+    .thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-med);
+    }
+
+    .video-card:hover .thumb-img {
+      transform: scale(1.035);
+    }
+
+    .duration-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(11, 13, 19, 0.86);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .progress-strip {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .progress-strip > span {
+      display: block;
+      height: 100%;
+      background: var(--accent-primary);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding-right: 4px;
+    }
+
+    .card-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-pill);
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+    }
+
+    .card-text-col {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text-primary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      cursor: pointer;
+      margin-bottom: 4px;
+    }
+
+    .card-title:hover {
+      color: var(--accent-primary);
+    }
+
+    .card-channel-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .card-channel-row:hover {
+      color: var(--text-primary);
+    }
+
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-secondary);
+      color: #ffffff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .card-submeta {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .card-menu-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .card-menu-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+    }
+
+    .card-menu-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .card-menu-popover {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      width: 210px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-float);
+      padding: 6px;
+      z-index: 120;
+      display: none;
+    }
+
+    .card-menu-popover.open {
+      display: block;
+    }
+
+    .popover-action {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      text-align: left;
+      transition: background var(--transition-fast);
+    }
+
+    .popover-action:hover {
+      background: var(--bg-hover);
+    }
+
+    /* Creator Strip */
+    .creators-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .creator-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .creator-card img {
+      width: 58px;
+      height: 58px;
+      border-radius: var(--radius-pill);
+      object-fit: cover;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background var(--transition-fast), transform var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-chip);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-hover);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.78rem;
+    }
+
+    /* Surface Cards & Forms */
+    .surface-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-app);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent-secondary);
+    }
+
+    /* =========================================================================
+       SHORTS VERTICAL 9:16 EXPERIENCE
+       ========================================================================= */
+    .shorts-stage {
+      min-height: calc(100vh - var(--header-h));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 16px;
+      background: var(--bg-app);
+    }
+
+    .shorts-phone-frame {
+      position: relative;
+      width: min(420px, 100%);
+      aspect-ratio: 9 / 16;
+      max-height: calc(100vh - var(--header-h) - 36px);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: #05070c;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-float);
+      touch-action: pan-y;
+    }
+
+    .shorts-media {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 0;
+    }
+
+    .shorts-gradient-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(5, 7, 12, 0.88) 0%,
+        rgba(5, 7, 12, 0.12) 42%,
+        rgba(5, 7, 12, 0.55) 100%
+      );
+      pointer-events: none;
+    }
+
+    .shorts-top-bar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 4;
+    }
+
+    .shorts-pill {
+      background: rgba(11, 13, 19, 0.68);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .shorts-bottom-info {
+      position: absolute;
+      left: 14px;
+      right: 74px;
+      bottom: 16px;
+      color: #ffffff;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .shorts-creator-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .shorts-creator-row img {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-pill);
+      object-fit: cover;
+      border: 1.5px solid #ffffff;
+    }
+
+    .shorts-side-actions {
+      position: absolute;
+      right: 10px;
+      bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      z-index: 5;
+    }
+
+    .short-action-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-pill);
+      background: rgba(18, 22, 34, 0.78);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 1.05rem;
+      transition: transform var(--transition-fast), background var(--transition-fast);
+    }
+
+    .short-action-btn:hover {
+      background: rgba(34, 41, 62, 0.95);
+      transform: scale(1.06);
+    }
+
+    .short-action-btn.active {
+      background: var(--accent-primary);
+    }
+
+    .short-action-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+    }
+
+    .shorts-nav-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* =========================================================================
+       WATCH PAGE, THEATER, AMBIENT GLOW & MINI PLAYER
+       ========================================================================= */
+    .watch-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .watch-layout.theater {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .player-ambient-glow {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 4px;
+      background: radial-gradient(circle at 25% 20%, rgba(255, 59, 92, 0.34), transparent 55%),
+                  radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.34), transparent 55%);
+    }
+
+    .player-stage {
+      position: relative;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #000000;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .watch-media {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 74vh;
+      border: 0;
+      background: #000000;
+    }
+
+    .watch-layout.theater .watch-media {
+      max-height: 82vh;
+    }
+
+    .custom-controls {
+      background: rgba(11, 13, 19, 0.92);
+      color: #ffffff;
+      padding: 10px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chapters-bar {
+      display: flex;
+      gap: 4px;
+      height: 5px;
+    }
+
+    .chapter-seg {
+      flex: 1;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .chapter-seg-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-primary);
+    }
+
+    .seek-slider {
+      width: 100%;
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .controls-left, .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: background var(--transition-fast);
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .ctrl-btn.active {
+      background: var(--accent-primary);
+    }
+
+    .volume-slider {
+      width: 76px;
+      accent-color: #ffffff;
+      cursor: pointer;
+    }
+
+    .speed-select {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 4px 8px;
+      font-size: 0.78rem;
+    }
+
+    .speed-select option {
+      background: #121622;
+      color: #ffffff;
+    }
+
+    .watch-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 14px 0 10px;
+    }
+
+    .watch-action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .watch-channel-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .watch-channel-box img {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-pill);
+      object-fit: cover;
+      cursor: pointer;
+    }
+
+    .watch-buttons-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .desc-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-top: 14px;
+      font-size: 0.88rem;
+    }
+
+    .desc-text {
+      white-space: pre-line;
+      color: var(--text-secondary);
+      max-height: 68px;
+      overflow: hidden;
+    }
+
+    .desc-text.expanded {
+      max-height: none;
+    }
+
+    .chapters-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chapter-chip {
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-chip);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .chapter-chip:hover {
+      background: var(--bg-hover);
+    }
+
+    /* Comments */
+    .comments-section {
+      margin-top: 22px;
+    }
+
+    .comment-card {
+      display: flex;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .comment-card img {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-pill);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .reply-box {
+      margin-left: 48px;
+      margin-top: 8px;
+      padding-left: 12px;
+      border-left: 2px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Related Sidebar */
+    .related-card {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .related-thumb {
+      position: relative;
+      width: 164px;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--bg-surface);
+    }
+
+    .related-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Mini Player Dock */
+    .mini-player-dock {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 320px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-float);
+      padding: 10px;
+      z-index: 260;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mini-player-dock.visible {
+      display: flex;
+    }
+
+    .mini-player-media {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-md);
+      background: #000000;
+      border: 0;
+    }
+
+    /* Channel Banner & Tabs */
+    .channel-banner {
+      width: 100%;
+      height: 170px;
+      border-radius: var(--radius-lg);
+      object-fit: cover;
+      background: var(--accent-gradient);
+      margin-bottom: 16px;
+    }
+
+    .channel-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .channel-identity {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .channel-identity img {
+      width: 78px;
+      height: 78px;
+      border-radius: var(--radius-pill);
+      object-fit: cover;
+      border: 2px solid var(--border-strong);
+    }
+
+    .tabs-row {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    /* Studio & Analytics Bars */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .kpi-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      height: 150px;
+      padding-top: 16px;
+    }
+
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar-fill {
+      width: 100%;
+      border-radius: 6px 6px 2px 2px;
+      background: var(--accent-gradient);
+      min-height: 8px;
+    }
+
+    .bar-lbl {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Modals & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 400;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: min(520px, 100%);
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-float);
+    }
+
+    .toast-banner {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg-chip-active);
+      color: var(--text-chip-active);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-fast), transform var(--transition-fast);
+      z-index: 500;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS (MOBILE, TABLET, LAPTOP, DESKTOP, 4K)
+       ========================================================================= */
+    @media (max-width: 1280px) {
+      .video-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .watch-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sidebar {
+        transform: translateX(-100%);
+        width: var(--sidebar-w);
+      }
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
+      .main-content,
+      .main-content.expanded {
+        margin-left: 0;
+        padding: 14px 14px 64px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .video-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 10px;
+      }
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .brand-pill,
+      .avatar-name-text {
+        display: none;
+      }
+      .shorts-nav-col {
+        display: none;
+      }
+      .shorts-phone-frame {
+        width: 100%;
+        max-height: calc(100vh - var(--header-h) - 12px);
+        border-radius: var(--radius-lg);
+      }
+      .mini-player-dock {
+        left: 12px;
+        right: 12px;
+        width: auto;
+        bottom: 12px;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .video-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .search-box {
+        height: 36px;
+      }
+      .search-input {
+        padding: 0 10px;
+        font-size: 0.84rem;
+      }
+      .search-submit-btn {
+        padding: 0 12px;
+      }
+    }
+
+    @media (min-width: 1920px) {
+      .video-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =======================================================================
+       STICKY HEADER
+       ======================================================================= -->
+  <header class="vybe-header" role="banner">
+    <div class="header-left">
+      <button type="button" class="icon-btn" id="hamburgerBtn" aria-label="Toggle Navigation Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+      <a href="#home" class="brand-logo" id="brandHomeLink" aria-label="VYBE Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff">
+            <polygon points="6,4 20,12 6,20" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          VYBE
+          <span class="brand-pill">STUDIO</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="header-center">
+      <div class="search-box" role="search">
+        <input
+          type="search"
+          id="globalSearchInput"
+          class="search-input"
+          placeholder="Search videos, creators, categories, tags..."
+          aria-label="Search VYBE"
+          autocomplete="off"
+        />
+        <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Clear search">✕</button>
+        <button type="button" class="search-submit-btn" id="searchSubmitBtn" aria-label="Run search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </button>
+      </div>
+      <button type="button" class="icon-btn" id="voiceSearchBtn" title="Voice Search Demo" aria-label="Voice Search Demo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="9" y="3" width="6" height="11" rx="3" />
+          <path d="M5 11a7 7 0 0 0 14 0" />
+          <line x1="12" y1="18" x2="12" y2="22" />
+        </svg>
+      </button>
+
+      <div class="search-dropdown" id="searchDropdown" role="listbox" aria-label="Search Suggestions"></div>
+    </div>
+
+    <div class="header-right">
+      <button type="button" class="icon-btn" id="themeToggleBtn" title="Toggle Light / Dark Theme" aria-label="Toggle Light or Dark Theme">
+        <span id="themeIconGlyph">☀️</span>
+      </button>
+      <button type="button" class="icon-btn" id="headerUploadBtn" title="Upload Video" aria-label="Upload Video">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="3" y="5" width="14" height="14" rx="3" />
+          <polygon points="17,10 22,7 22,17 17,14" />
+        </svg>
+      </button>
+      <button type="button" class="icon-btn" id="headerNotifBtn" title="Notifications" aria-label="Notifications">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+          <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+        </svg>
+        <span class="notif-badge-dot" id="notifBadge">0</span>
+      </button>
+      <div id="headerAccountArea"></div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       COLLAPSIBLE SIDEBAR & MOBILE DRAWER BACKDROP
+       ======================================================================= -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main Sidebar Navigation">
+      <div class="sidebar-section">
+        <button type="button" class="nav-item active" data-route="home">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Home</span>
+        </button>
+        <button type="button" class="nav-item" data-route="shorts">
+          <span class="nav-icon">⚡</span>
+          <span class="nav-label">Shorts</span>
+        </button>
+        <button type="button" class="nav-item" data-route="subscriptions">
+          <span class="nav-icon">📺</span>
+          <span class="nav-label">Subscriptions</span>
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-heading">You</div>
+        <button type="button" class="nav-item" data-route="you">
+          <span class="nav-icon">🗂️</span>
+          <span class="nav-label">Your Library (YOU)</span>
+        </button>
+        <button type="button" class="nav-item" data-route="channel" data-channel="ch-self">
+          <span class="nav-icon">👤</span>
+          <span class="nav-label">Your Channel</span>
+        </button>
+        <button type="button" class="nav-item" data-route="history">
+          <span class="nav-icon">🕒</span>
+          <span class="nav-label">History</span>
+        </button>
+        <button type="button" class="nav-item" data-route="playlists">
+          <span class="nav-icon">📑</span>
+          <span class="nav-label">Playlists</span>
+        </button>
+        <button type="button" class="nav-item" data-route="studio">
+          <span class="nav-icon">🎞️</span>
+          <span class="nav-label">Your Videos</span>
+        </button>
+        <button type="button" class="nav-item" data-route="watch-later">
+          <span class="nav-icon">🔖</span>
+          <span class="nav-label">Watch Later</span>
+        </button>
+        <button type="button" class="nav-item" data-route="liked">
+          <span class="nav-icon">👍</span>
+          <span class="nav-label">Liked Videos</span>
+        </button>
+        <button type="button" class="nav-item" data-route="downloads">
+          <span class="nav-icon">⬇️</span>
+          <span class="nav-label">Downloads (Demo)</span>
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-heading">Explore</div>
+        <button type="button" class="nav-item" data-route="trending">
+          <span class="nav-icon">🔥</span>
+          <span class="nav-label">Trending</span>
+        </button>
+        <button type="button" class="nav-item" data-route="home" data-category="Music">
+          <span class="nav-icon">🎵</span>
+          <span class="nav-label">Music</span>
+        </button>
+        <button type="button" class="nav-item" data-route="home" data-category="Gaming">
+          <span class="nav-icon">🎮</span>
+          <span class="nav-label">Gaming</span>
+        </button>
+        <button type="button" class="nav-item" data-route="home" data-category="Movies">
+          <span class="nav-icon">🎬</span>
+          <span class="nav-label">Movies &amp; TV</span>
+        </button>
+        <button type="button" class="nav-item" data-route="home" data-category="Live">
+          <span class="nav-icon">📡</span>
+          <span class="nav-label">Live</span>
+        </button>
+        <button type="button" class="nav-item" data-route="home" data-category="Sports">
+          <span class="nav-icon">🏆</span>
+          <span class="nav-label">Sports</span>
+        </button>
+        <button type="button" class="nav-item" data-route="home" data-category="News">
+          <span class="nav-icon">📰</span>
+          <span class="nav-label">News</span>
+        </button>
+        <button type="button" class="nav-item" data-route="home" data-category="Education">
+          <span class="nav-icon">🎓</span>
+          <span class="nav-label">Education</span>
+        </button>
+        <button type="button" class="nav-item" data-route="home" data-category="Podcasts">
+          <span class="nav-icon">🎙️</span>
+          <span class="nav-label">Podcasts</span>
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-heading">More from VYBE</div>
+        <button type="button" class="nav-item" data-route="premium">
+          <span class="nav-icon">💎</span>
+          <span class="nav-label">VYBE Premium (Demo)</span>
+        </button>
+        <button type="button" class="nav-item" data-route="studio">
+          <span class="nav-icon">🎛️</span>
+          <span class="nav-label">VYBE Studio</span>
+        </button>
+        <button type="button" class="nav-item" data-route="upload">
+          <span class="nav-icon">⬆️</span>
+          <span class="nav-label">Upload Video</span>
+        </button>
+        <button type="button" class="nav-item" data-route="settings">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-label">Settings</span>
+        </button>
+        <button type="button" class="nav-item" data-route="help">
+          <span class="nav-icon">❓</span>
+          <span class="nav-label">Help &amp; Architecture</span>
+        </button>
+        <button type="button" class="nav-item" id="sidebarFeedbackBtn">
+          <span class="nav-icon">💬</span>
+          <span class="nav-label">Send Feedback</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Dynamic Route Container -->
+    <main class="main-content" id="mainContent" role="main"></main>
+  </div>
+
+  <!-- =======================================================================
+       MINI PLAYER DOCK
+       ======================================================================= -->
+  <div class="mini-player-dock" id="miniPlayerDock" aria-label="Mini Player">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <strong id="miniPlayerTitle" style="font-size:0.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Playing</strong>
+      <div style="display:flex;gap:4px;">
+        <button type="button" class="btn btn-secondary btn-sm" id="miniExpandBtn">Expand</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="miniCloseBtn">✕</button>
+      </div>
+    </div>
+    <iframe id="miniIframeEl" class="mini-player-media" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:none;"></iframe>
+    <video id="miniVideoEl" class="mini-player-media" controls playsinline style="display:none;"></video>
+  </div>
+
+  <!-- =======================================================================
+       MODAL DIALOG (PLAYLIST PICKER, FEEDBACK, REPORT, SHORT COMMENTS)
+       ======================================================================= -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <h3 id="modalTitle" style="font-size:1.05rem;font-weight:700;">Modal</h3>
+        <button type="button" class="icon-btn" id="modalCloseBtn" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <!-- =======================================================================
+       APPLICATION LOGIC (STATE, ROUTER, VIEWS, INTERACTIONS, PERSISTENCE)
+       ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'vybe_platform_state_v2';
+
+      function ytThumb(ytId) {
+        return `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`;
+      }
+
+      function ytEmbed(ytId, autoplay = 1, mute = 0) {
+        const params = new URLSearchParams({
+          autoplay: String(autoplay),
+          mute: String(mute),
+          rel: '0',
+          modestbranding: '1',
+          playsinline: '1'
+        });
+        return `https://www.youtube.com/embed/${ytId}?${params.toString()}`;
+      }
+
+      const CATEGORIES = [
+        'All', 'Music', 'Gaming', 'Live', 'News', 'Sports', 'Education',
+        'Technology', 'Entertainment', 'Comedy', 'Podcasts', 'Movies',
+        'Tutorials', 'Travel', 'Cars', 'Fashion'
+      ];
+
+      const CHANNELS = [
+        {
+          id: 'ch-kinetix',
+          name: 'Kinetix Lab',
+          handle: '@kinetixlab',
+          subscribers: 482000,
+          totalViews: 19400000,
+          verified: true,
+          avatar: 'https://placehold.co/120x120/312e81/e0e7ff?text=KL',
+          banner: 'https://placehold.co/1280x280/1e1b4b/c7d2fe?text=KINETIX+LAB+STUDIO',
+          description: 'Creative technology, live sessions, and visual engineering on VYBE.'
+        },
+        {
+          id: 'ch-nomad',
+          name: 'Nomad Horizon',
+          handle: '@nomadhorizon',
+          subscribers: 915000,
+          totalViews: 42100000,
+          verified: true,
+          avatar: 'https://placehold.co/120x120/0f766e/ccfbf1?text=NH',
+          banner: 'https://placehold.co/1280x280/134e4a/99f6e4?text=NOMAD+HORIZON+EXPEDITIONS',
+          description: 'Scenic journeys, vertical Shorts, and outdoor stories from around the globe.'
+        },
+        {
+          id: 'ch-pulse',
+          name: 'Pulse Media',
+          handle: '@pulsemedia',
+          subscribers: 1240000,
+          totalViews: 68500000,
+          verified: true,
+          avatar: 'https://placehold.co/120x120/881337/ffe4e6?text=PM',
+          banner: 'https://placehold.co/1280x280/4c0519/fecdd3?text=PULSE+MEDIA+NETWORK',
+          description: 'Fast-paced entertainment, trending highlights, and vertical Shorts.'
+        },
+        {
+          id: 'ch-vox',
+          name: 'Vox & Beats',
+          handle: '@voxandbeats',
+          subscribers: 356000,
+          totalViews: 14800000,
+          verified: false,
+          avatar: 'https://placehold.co/120x120/1e3a8a/dbeafe?text=VB',
+          banner: 'https://placehold.co/1280x280/172554/bfdbfe?text=VOX+%26+BEATS+AUDIO',
+          description: 'Curated soundscapes, commentary, and deep-dive episodes.'
+        },
+        {
+          id: 'ch-self',
+          name: 'Your VYBE Channel',
+          handle: '@vybecreator',
+          subscribers: 1240,
+          totalViews: 28900,
+          verified: true,
+          avatar: 'https://placehold.co/120x120/6366f1/ffffff?text=VY',
+          banner: 'https://placehold.co/1280x280/312e81/e0e7ff?text=YOUR+VYBE+CREATOR+SPACE',
+          description: 'Your personal creator hub on VYBE. Upload local previews and manage playlists.'
+        }
+      ];
+
+      // Curated Main Videos & Shorts using requested YouTube IDs
+      const INITIAL_VIDEOS = [
+        {
+          id: 'vid-01',
+          youtubeId: 'LcfzAoemPFs',
+          title: 'Featured VYBE Spotlight — High-Energy Visual Session',
+          channelId: 'ch-pulse',
+          category: 'Entertainment',
+          duration: '12:40',
+          durationSec: 760,
+          views: 2480200,
+          uploadedDaysAgo: 2,
+          trendingScore: 100,
+          isShort: false,
+          thumb: ytThumb('LcfzAoemPFs'),
+          tags: ['featured', 'spotlight', 'vybe', 'entertainment', 'trending'],
+          description: 'Primary featured video on VYBE. Watch in standard or theater mode, save to Watch Later, or add to a playlist.',
+          chapters: [
+            { title: 'Opening Sequence', startSec: 0 },
+            { title: 'Main Highlight', startSec: 210 },
+            { title: 'Finale', startSec: 520 }
+          ]
+        },
+        {
+          id: 'vid-02',
+          youtubeId: 'h8VE9_aHd94',
+          title: 'Dynamic Rhythm & Visual Showcase — Studio Cut',
+          channelId: 'ch-kinetix',
+          category: 'Music',
+          duration: '08:24',
+          durationSec: 504,
+          views: 1392400,
+          uploadedDaysAgo: 4,
+          trendingScore: 95,
+          isShort: false,
+          thumb: ytThumb('h8VE9_aHd94'),
+          tags: ['music', 'rhythm', 'studio', 'visuals'],
+          description: 'High-clarity audio and visual session featured across VYBE Music and Trending.',
+          chapters: [
+            { title: 'Intro', startSec: 0 },
+            { title: 'Core Session', startSec: 150 }
+          ]
+        },
+        {
+          id: 'vid-03',
+          youtubeId: 'kJu5VMN3yow',
+          title: 'Deep Focus & Creative Flow — Extended Mix',
+          channelId: 'ch-vox',
+          category: 'Podcasts',
+          duration: '26:15',
+          durationSec: 1575,
+          views: 934100,
+          uploadedDaysAgo: 6,
+          trendingScore: 89,
+          isShort: false,
+          thumb: ytThumb('kJu5VMN3yow'),
+          tags: ['focus', 'podcasts', 'session', 'creative'],
+          description: 'Extended creative session built for deep work, reading, and uninterrupted focus.',
+          chapters: [
+            { title: 'Warmup', startSec: 0 },
+            { title: 'Deep Session', startSec: 600 }
+          ]
+        },
+        {
+          id: 'vid-04',
+          youtubeId: 'XrAoDZLZZ1g',
+          title: 'Action & Arena Highlights — Fast-Paced Reel',
+          channelId: 'ch-pulse',
+          category: 'Gaming',
+          duration: '14:08',
+          durationSec: 848,
+          views: 1720500,
+          uploadedDaysAgo: 3,
+          trendingScore: 94,
+          isShort: false,
+          thumb: ytThumb('XrAoDZLZZ1g'),
+          tags: ['gaming', 'highlights', 'action', 'arena'],
+          description: 'Sharp cuts, high-energy plays, and dynamic pacing for gaming fans.',
+          chapters: [
+            { title: 'Match Start', startSec: 0 },
+            { title: 'Clutch Moments', startSec: 420 }
+          ]
+        },
+        {
+          id: 'vid-05',
+          youtubeId: 'nQdXp6HKKik',
+          title: 'Scenic Horizons & Motion Exploration',
+          channelId: 'ch-nomad',
+          category: 'Travel',
+          duration: '18:50',
+          durationSec: 1130,
+          views: 1145000,
+          uploadedDaysAgo: 8,
+          trendingScore: 88,
+          isShort: false,
+          thumb: ytThumb('nQdXp6HKKik'),
+          tags: ['travel', 'horizons', 'scenic', 'exploration'],
+          description: 'Sweeping visual exploration and outdoor scenery curated by Nomad Horizon.',
+          chapters: [
+            { title: 'Departure', startSec: 0 },
+            { title: 'Overlook', startSec: 540 }
+          ]
+        },
+        {
+          id: 'vid-06',
+          youtubeId: 'lTRiuFIWV54',
+          title: 'Beats to Relax / Study & Code To — Chill Mix',
+          channelId: 'ch-kinetix',
+          category: 'Technology',
+          duration: '49:30',
+          durationSec: 2970,
+          views: 3420000,
+          uploadedDaysAgo: 12,
+          trendingScore: 97,
+          isShort: false,
+          thumb: ytThumb('lTRiuFIWV54'),
+          tags: ['technology', 'coding', 'chill', 'beats', 'study'],
+          description: 'Steady lo-fi beats and relaxed instrumentals for coding, design, and study.',
+          chapters: [
+            { title: 'Opening Beats', startSec: 0 },
+            { title: 'Mid Session', startSec: 1200 }
+          ]
+        },
+        {
+          id: 'vid-07',
+          youtubeId: 'KLuTLF3x9sA',
+          title: 'Live Broadcast & Community Stream Highlights',
+          channelId: 'ch-vox',
+          category: 'Live',
+          duration: 'LIVE',
+          durationSec: 3600,
+          views: 881000,
+          uploadedDaysAgo: 1,
+          trendingScore: 93,
+          isShort: false,
+          thumb: ytThumb('KLuTLF3x9sA'),
+          tags: ['live', 'stream', 'community', 'broadcast'],
+          description: 'Live stream channel feed and interactive community highlights on VYBE.',
+          chapters: [
+            { title: 'Live Feed', startSec: 0 }
+          ]
+        },
+        {
+          id: 'vid-08',
+          youtubeId: 'fW_NJUfAk9k',
+          title: 'Precision Speed, Motion & Visual Craft',
+          channelId: 'ch-nomad',
+          category: 'Sports',
+          duration: '11:22',
+          durationSec: 682,
+          views: 1054000,
+          uploadedDaysAgo: 5,
+          trendingScore: 91,
+          isShort: false,
+          thumb: ytThumb('fW_NJUfAk9k'),
+          tags: ['sports', 'speed', 'motion', 'craft', 'education'],
+          description: 'Dynamic motion frames, speed pacing, and visual craft across sports and tutorials.',
+          chapters: [
+            { title: 'Warmup', startSec: 0 },
+            { title: 'Peak Run', startSec: 310 }
+          ]
+        },
+
+        // Curated Vertical Shorts (banQSevlO9I, O9ZdlDWPCAo, Tlgs3SqguSo, ONYmEExA1MU, Q2osGQYeLNE)
+        {
+          id: 'short-01',
+          youtubeId: 'banQSevlO9I',
+          title: 'Instant Vibe Short #1',
+          channelId: 'ch-pulse',
+          category: 'Entertainment',
+          duration: '00:59',
+          durationSec: 59,
+          views: 2890000,
+          uploadedDaysAgo: 2,
+          trendingScore: 99,
+          isShort: true,
+          audioTrack: 'VYBE Shorts Audio • banQSevlO9I',
+          thumb: ytThumb('banQSevlO9I'),
+          tags: ['shorts', 'viral', 'vybe']
+        },
+        {
+          id: 'short-02',
+          youtubeId: 'O9ZdlDWPCAo',
+          title: 'Vertical Spotlight Short #2',
+          channelId: 'ch-nomad',
+          category: 'Travel',
+          duration: '00:58',
+          durationSec: 58,
+          views: 1940000,
+          uploadedDaysAgo: 3,
+          trendingScore: 96,
+          isShort: true,
+          audioTrack: 'VYBE Shorts Audio • O9ZdlDWPCAo',
+          thumb: ytThumb('O9ZdlDWPCAo'),
+          tags: ['shorts', 'travel', 'spotlight']
+        },
+        {
+          id: 'short-03',
+          youtubeId: 'Tlgs3SqguSo',
+          title: 'Quick Cut Short #3',
+          channelId: 'ch-kinetix',
+          category: 'Music',
+          duration: '00:55',
+          durationSec: 55,
+          views: 2150000,
+          uploadedDaysAgo: 1,
+          trendingScore: 98,
+          isShort: true,
+          audioTrack: 'VYBE Shorts Audio • Tlgs3SqguSo',
+          thumb: ytThumb('Tlgs3SqguSo'),
+          tags: ['shorts', 'music', 'quickcut']
+        },
+        {
+          id: 'short-04',
+          youtubeId: 'ONYmEExA1MU',
+          title: 'Creator Moment Short #4',
+          channelId: 'ch-vox',
+          category: 'Comedy',
+          duration: '00:57',
+          durationSec: 57,
+          views: 1560000,
+          uploadedDaysAgo: 4,
+          trendingScore: 92,
+          isShort: true,
+          audioTrack: 'VYBE Shorts Audio • ONYmEExA1MU',
+          thumb: ytThumb('ONYmEExA1MU'),
+          tags: ['shorts', 'comedy', 'creator']
+        },
+        {
+          id: 'short-05',
+          youtubeId: 'Q2osGQYeLNE',
+          title: 'Trending Now Short #5',
+          channelId: 'ch-pulse',
+          category: 'Gaming',
+          duration: '00:54',
+          durationSec: 54,
+          views: 3180000,
+          uploadedDaysAgo: 1,
+          trendingScore: 100,
+          isShort: true,
+          audioTrack: 'VYBE Shorts Audio • Q2osGQYeLNE',
+          thumb: ytThumb('Q2osGQYeLNE'),
+          tags: ['shorts', 'gaming', 'trending']
+        }
+      ];
+
+      function createDefaultState() {
+        return {
+          theme: 'dark',
+          sidebarCollapsed: false,
+          route: 'home',
+          category: 'All',
+          watchId: 'vid-01',
+          channelId: 'ch-self',
+          channelTab: 'Home',
+          searchQuery: '',
+          searchFilters: {
+            uploadDate: 'any',
+            duration: 'any',
+            type: 'all',
+            category: 'All',
+            sort: 'relevance'
+          },
+          recentSearches: ['LcfzAoemPFs', 'coding beats', 'Shorts'],
+          user: {
+            signedIn: true,
+            firstName: 'Alex',
+            lastName: 'Creator',
+            username: '@vybecreator',
+            email: 'alex@vybe.tv',
+            avatar: 'https://placehold.co/120x120/6366f1/ffffff?text=VY'
+          },
+          customVideos: [],
+          deletedVideoIds: [],
+          draftUpload: null,
+          subscriptions: ['ch-kinetix', 'ch-nomad', 'ch-pulse'],
+          likedIds: ['vid-01'],
+          dislikedIds: [],
+          watchLaterIds: ['vid-02', 'vid-06'],
+          history: [
+            { videoId: 'vid-01', progressSec: 110, watchedAt: Date.now() - 3600000 }
+          ],
+          playlists: [
+            {
+              id: 'pl-favorites',
+              title: 'VYBE Top Picks',
+              description: 'Favorite videos and sessions.',
+              privacy: 'Public',
+              videoIds: ['vid-01', 'vid-02', 'vid-06']
+            }
+          ],
+          commentsByVideo: {
+            'vid-01': [
+              {
+                id: 'c-101',
+                author: 'Maya Lin',
+                handle: '@mayalin',
+                text: 'Clean layout and fast switching across views!',
+                likes: 24,
+                createdAt: '2h ago',
+                replies: [
+                  { id: 'r-1', author: 'Alex Creator', text: 'Appreciate it! Try Theater and Mini Player too.', createdAt: '1h ago' }
+                ]
+              }
+            ]
+          },
+          notifications: [
+            { id: 'n-1', text: 'Pulse Media published a new featured video.', read: false, time: '10m ago' },
+            { id: 'n-2', text: 'Kinetix Lab went live with a new studio session.', read: false, time: '1h ago' },
+            { id: 'n-3', text: 'Your VYBE library & playlists are saved in localStorage.', read: true, time: '1d ago' }
+          ],
+          autoplayNext: true,
+          theaterMode: false,
+          ambientGlow: true,
+          privacySettings: {
+            saveHistory: true,
+            publicPlaylists: true
+          }
+        };
+      }
+
+      let state = loadState();
+      let activeShortIndex = 0;
+      let homeVisibleLimit = 8;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          return { ...createDefaultState(), ...parsed };
+        } catch (err) {
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          const serializable = {
+            ...state,
+            customVideos: (state.customVideos || []).map((v) => {
+              const { localVideoUrl, ...rest } = v;
+              return rest;
+            })
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(serializable));
+        } catch (err) {
+          // Ignore storage quota errors in restricted environments
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatViews(num) {
+        const n = Number(num) || 0;
+        if (n >= 1000000) return `${(n / 1000000).toFixed(1).replace(/\.0$/, '')}M views`;
+        if (n >= 1000) return `${(n / 1000).toFixed(1).replace(/\.0$/, '')}K views`;
+        return `${n} views`;
+      }
+
+      function formatDaysAgo(days) {
+        if (!days || days <= 0) return 'Today';
+        if (days === 1) return '1 day ago';
+        if (days < 30) return `${days} days ago`;
+        const months = Math.floor(days / 30);
+        return months === 1 ? '1 month ago' : `${months} months ago`;
+      }
+
+      function formatSec(sec) {
+        const s = Math.max(0, Math.floor(Number(sec) || 0));
+        const m = Math.floor(s / 60);
+        const rem = s % 60;
+        return `${m}:${String(rem).padStart(2, '0')}`;
+      }
+
+      function getAllVideos() {
+        const deletedSet = new Set(state.deletedVideoIds || []);
+        const customIds = new Set((state.customVideos || []).map((v) => v.id));
+        const base = INITIAL_VIDEOS.filter((v) => !deletedSet.has(v.id) && !customIds.has(v.id));
+        return [...(state.customVideos || []), ...base];
+      }
+
+      function getFeedVideos() {
+        return getAllVideos().filter((v) => !v.isShort);
+      }
+
+      function getShortsVideos() {
+        return getAllVideos().filter((v) => v.isShort);
+      }
+
+      function getChannel(channelId) {
+        return CHANNELS.find((c) => c.id === channelId) || CHANNELS[0];
+      }
+
+      function getVideoThumb(video) {
+        if (video.thumb) return video.thumb;
+        if (video.youtubeId) return ytThumb(video.youtubeId);
+        return 'https://placehold.co/640x360/181d2d/9aa5be';
+      }
+
+      function getEmbedUrl(video, autoplay = 1, mute = 0) {
+        const id = video.youtubeId || 'LcfzAoemPFs';
+        return ytEmbed(id, autoplay, mute);
+      }
+
+      function showToast(msg) {
+        const banner = document.getElementById('toastBanner');
+        if (!banner) return;
+        banner.textContent = msg;
+        banner.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => banner.classList.remove('show'), 2600);
+      }
+
+      function pushNotification(text) {
+        state.notifications = [
+          { id: `n-${Date.now()}`, text, read: false, time: 'Just now' },
+          ...(state.notifications || [])
+        ];
+        saveState();
+        updateNotifBadge();
+      }
+
+      function updateNotifBadge() {
+        const badge = document.getElementById('notifBadge');
+        if (!badge) return;
+        const unread = (state.notifications || []).filter((n) => !n.read).length;
+        badge.textContent = String(unread);
+        badge.style.display = unread > 0 ? 'inline-flex' : 'none';
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme || 'dark');
+        const glyph = document.getElementById('themeIconGlyph');
+        if (glyph) glyph.textContent = state.theme === 'dark' ? '☀️' : '🌙';
+      }
+
+      function renderHeaderAccount() {
+        const area = document.getElementById('headerAccountArea');
+        if (!area) return;
+        if (state.user && state.user.signedIn) {
+          area.innerHTML = `
+            <button type="button" class="avatar-chip" id="headerProfileBtn" title="Your Account & YOU Library">
+              <img class="avatar-circle" src="${escapeHtml(state.user.avatar)}" alt="${escapeHtml(state.user.firstName)}" onerror="this.style.display='none';" />
+              <span class="avatar-name-text">${escapeHtml(state.user.firstName)}</span>
+            </button>
+          `;
+          document.getElementById('headerProfileBtn')?.addEventListener('click', () => navigateTo('you'));
+        } else {
+          area.innerHTML = `
+            <button type="button" class="btn btn-secondary btn-sm" id="headerLoginBtn">Sign In</button>
+          `;
+          document.getElementById('headerLoginBtn')?.addEventListener('click', () => navigateTo('login'));
+        }
+      }
+
+      function updateSidebarActive() {
+        document.querySelectorAll('#sidebar .nav-item').forEach((btn) => {
+          const r = btn.getAttribute('data-route');
+          const cat = btn.getAttribute('data-category');
+          const isMatch = r === state.route && (!cat || cat === state.category);
+          btn.classList.toggle('active', Boolean(isMatch));
+        });
+      }
+
+      function navigateTo(route, params = {}) {
+        const validRoutes = [
+          'home', 'shorts', 'subscriptions', 'you', 'channel', 'watch',
+          'upload', 'search', 'login', 'register', 'settings', 'studio',
+          'trending', 'history', 'watch-later', 'liked', 'playlists',
+          'downloads', 'premium', 'help', '404'
+        ];
+        state.route = validRoutes.includes(route) ? route : '404';
+        if (params.videoId) state.watchId = params.videoId;
+        if (params.channelId) state.channelId = params.channelId;
+        if (params.channelTab) state.channelTab = params.channelTab;
+        if (params.category) state.category = params.category;
+        if (typeof params.query === 'string') state.searchQuery = params.query;
+        if (typeof params.shortIndex === 'number') activeShortIndex = params.shortIndex;
+        if (state.route === 'home') homeVisibleLimit = 8;
+
+        // Close mobile drawer if open
+        document.getElementById('sidebar')?.classList.remove('mobile-open');
+        document.getElementById('drawerBackdrop')?.classList.remove('open');
+
+        saveState();
+        renderRoute();
+      }
+
+      function renderRoute() {
+        applyTheme();
+        renderHeaderAccount();
+        updateNotifBadge();
+        updateSidebarActive();
+
+        const main = document.getElementById('mainContent');
+        const sidebar = document.getElementById('sidebar');
+        if (!main) return;
+
+        sidebar?.classList.toggle('collapsed', Boolean(state.sidebarCollapsed));
+        main.classList.toggle('expanded', Boolean(state.sidebarCollapsed) && state.route !== 'shorts');
+        main.classList.toggle('full-bleed', state.route === 'shorts');
+
+        const searchInput = document.getElementById('globalSearchInput');
+        if (searchInput && searchInput.value !== state.searchQuery && state.route !== 'search') {
+          searchInput.value = state.searchQuery || '';
+        }
+
+        switch (state.route) {
+          case 'home':
+            renderHomeView(main);
+            break;
+          case 'shorts':
+            renderShortsView(main);
+            break;
+          case 'watch':
+            renderWatchView(main);
+            break;
+          case 'trending':
+            renderTrendingView(main);
+            break;
+          case 'subscriptions':
+            renderSubscriptionsView(main);
+            break;
+          case 'you':
+            renderYouLibraryView(main);
+            break;
+          case 'history':
+            renderHistoryView(main);
+            break;
+          case 'watch-later':
+            renderVideoListPage(main, 'Watch Later', 'Videos saved for later viewing.', state.watchLaterIds || []);
+            break;
+          case 'liked':
+            renderVideoListPage(main, 'Liked Videos', 'Videos you have liked.', state.likedIds || []);
+            break;
+          case 'playlists':
+            renderPlaylistsView(main);
+            break;
+          case 'channel':
+            renderChannelView(main);
+            break;
+          case 'upload':
+            renderUploadView(main);
+            break;
+          case 'studio':
+            renderStudioView(main);
+            break;
+          case 'search':
+            renderSearchView(main);
+            break;
+          case 'login':
+            renderLoginView(main);
+            break;
+          case 'register':
+            renderRegisterView(main);
+            break;
+          case 'settings':
+            renderSettingsView(main);
+            break;
+          case 'downloads':
+            renderInfoPage(main, 'Downloads (Demo)', 'Offline playback requires cloud DRM and storage infrastructure. Saved videos can be accessed anytime in Watch Later.');
+            break;
+          case 'premium':
+            renderInfoPage(main, 'VYBE Premium (Demo)', 'Ad-free experience preview, background mini-player, and high-bitrate playback settings.');
+            break;
+          case 'help':
+            renderHelpArchitectureView(main);
+            break;
+          default:
+            renderNotFoundView(main);
+            break;
+        }
+      }
+
+      /* =====================================================================
+         VIDEO CARD & INTERACTION HELPERS
+         ===================================================================== */
+      function buildVideoCard(video) {
+        const ch = getChannel(video.channelId);
+        const thumbSrc = getVideoThumb(video);
+        const inWatchLater = (state.watchLaterIds || []).includes(video.id);
+        const histItem = (state.history || []).find((h) => h.videoId === video.id);
+        const progressPct = histItem && video.durationSec
+          ? Math.min(100, Math.round((histItem.progressSec / video.durationSec) * 100))
+          : 0;
+
+        const card = document.createElement('article');
+        card.className = 'video-card';
+        card.innerHTML = `
+          <div class="thumb-wrap" data-watch-id="${escapeHtml(video.id)}">
+            <img
+              class="thumb-img"
+              src="${escapeHtml(thumbSrc)}"
+              alt="${escapeHtml(video.title)}"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/640x360/181d2d/9aa5be';"
+            />
+            <span class="duration-badge">${escapeHtml(video.duration || '10:00')}</span>
+            ${progressPct > 0 ? `<div class="progress-strip"><span style="width:${progressPct}%"></span></div>` : ''}
+          </div>
+          <div class="card-meta">
+            <img
+              class="card-avatar"
+              src="${escapeHtml(ch.avatar)}"
+              alt="${escapeHtml(ch.name)}"
+              data-channel-id="${escapeHtml(ch.id)}"
+              onerror="this.style.background='#6366f1';"
+            />
+            <div class="card-text-col">
+              <div class="card-title" data-watch-id="${escapeHtml(video.id)}">${escapeHtml(video.title)}</div>
+              <div class="card-channel-row" data-channel-id="${escapeHtml(ch.id)}">
+                <span>${escapeHtml(ch.name)}</span>
+                ${ch.verified ? '<span class="verified-badge" title="Verified Channel">✓</span>' : ''}
+              </div>
+              <div class="card-submeta">${formatViews(video.views)} • ${formatDaysAgo(video.uploadedDaysAgo)}</div>
+            </div>
+            <div class="card-menu-wrap">
+              <button type="button" class="card-menu-btn" aria-label="Video options">⋮</button>
+              <div class="card-menu-popover">
+                <button type="button" class="popover-action" data-action="watch-later" data-vid="${escapeHtml(video.id)}">
+                  <span>${inWatchLater ? '✓ Saved in Watch Later' : '🔖 Save to Watch Later'}</span>
+                </button>
+                <button type="button" class="popover-action" data-action="playlist" data-vid="${escapeHtml(video.id)}">
+                  <span>📑 Add to Playlist</span>
+                </button>
+                <button type="button" class="popover-action" data-action="share" data-vid="${escapeHtml(video.id)}">
+                  <span>↗ Share Video</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        card.querySelectorAll('[data-watch-id]').forEach((el) => {
+          el.addEventListener('click', () => {
+            if (video.isShort) {
+              const shorts = getShortsVideos();
+              const idx = Math.max(0, shorts.findIndex((s) => s.id === video.id));
+              navigateTo('shorts', { shortIndex: idx });
+            } else {
+              navigateTo('watch', { videoId: video.id });
+            }
+          });
+        });
+
+        card.querySelectorAll('[data-channel-id]').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            navigateTo('channel', { channelId: ch.id, channelTab: 'Home' });
+          });
+        });
+
+        const menuBtn = card.querySelector('.card-menu-btn');
+        const popover = card.querySelector('.card-menu-popover');
+        menuBtn?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          document.querySelectorAll('.card-menu-popover.open').forEach((p) => {
+            if (p !== popover) p.classList.remove('open');
+          });
+          popover?.classList.toggle('open');
+        });
+
+        popover?.querySelectorAll('.popover-action').forEach((actBtn) => {
+          actBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const action = actBtn.getAttribute('data-action');
+            const vid = actBtn.getAttribute('data-vid');
+            popover.classList.remove('open');
+            if (action === 'watch-later') toggleWatchLater(vid);
+            if (action === 'playlist') openPlaylistModal(vid);
+            if (action === 'share') copyShareLink(vid);
+          });
+        });
+
+        return card;
+      }
+
+      function toggleWatchLater(videoId) {
+        const list = new Set(state.watchLaterIds || []);
+        if (list.has(videoId)) {
+          list.delete(videoId);
+          showToast('Removed from Watch Later');
+        } else {
+          list.add(videoId);
+          showToast('Saved to Watch Later');
+        }
+        state.watchLaterIds = Array.from(list);
+        saveState();
+      }
+
+      function toggleSubscribe(channelId) {
+        const subs = new Set(state.subscriptions || []);
+        const ch = getChannel(channelId);
+        if (subs.has(channelId)) {
+          subs.delete(channelId);
+          showToast(`Unsubscribed from ${ch.name}`);
+        } else {
+          subs.add(channelId);
+          showToast(`Subscribed to ${ch.name}`);
+          pushNotification(`You subscribed to ${ch.name}.`);
+        }
+        state.subscriptions = Array.from(subs);
+        saveState();
+      }
+
+      function copyShareLink(videoId) {
+        const shareUrl = `${window.location.origin}${window.location.pathname}#watch=${encodeURIComponent(videoId)}`;
+        const ta = document.createElement('textarea');
+        ta.value = shareUrl;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Video link copied to clipboard');
+        } catch (e) {
+          showToast('Link ready to share');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function recordHistoryProgress(videoId, progressSec) {
+        if (!state.privacySettings || !state.privacySettings.saveHistory) return;
+        const list = (state.history || []).filter((h) => h.videoId !== videoId);
+        list.unshift({ videoId, progressSec: progressSec || 0, watchedAt: Date.now() });
+        state.history = list.slice(0, 40);
+        saveState();
+      }
+
+      /* =====================================================================
+         HOME VIEW (CATEGORIES, RECOMMENDED, TRENDING, POPULAR CREATORS, RECENT)
+         ===================================================================== */
+      function renderHomeView(main) {
+        const allFeed = getFeedVideos();
+        const filtered = state.category === 'All'
+          ? allFeed
+          : allFeed.filter((v) => v.category === state.category);
+
+        const visible = filtered.slice(0, homeVisibleLimit);
+        const remaining = Math.max(0, filtered.length - visible.length);
+
+        const trendingTop = [...allFeed].sort((a, b) => (b.trendingScore || 0) - (a.trendingScore || 0)).slice(0, 4);
+        const recentTop = [...allFeed].sort((a, b) => (a.uploadedDaysAgo || 99) - (b.uploadedDaysAgo || 99)).slice(0, 4);
+
+        main.innerHTML = `
+          <div class="chips-bar" role="tablist" aria-label="Video Categories">
+            ${CATEGORIES.map((cat) => `
+              <button type="button" class="chip-btn ${state.category === cat ? 'active' : ''}" data-chip="${escapeHtml(cat)}">
+                ${escapeHtml(cat)}
+              </button>
+            `).join('')}
+          </div>
+
+          <section class="section-block">
+            <div class="section-header">
+              <div>
+                <h1 class="section-title">${state.category === 'All' ? 'Recommended for You' : `${escapeHtml(state.category)} Videos`}</h1>
+                <p class="section-subtitle">Curated VYBE video feed — static demo dataset (${filtered.length} videos in this filter).</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="homeShortsShortcut">⚡ Open Shorts Feed</button>
+            </div>
+            <div class="video-grid" id="homeMainGrid"></div>
+            ${remaining > 0 ? `
+              <div style="margin-top:20px;text-align:center;">
+                <button type="button" class="btn btn-secondary" id="loadMoreHomeBtn">Load More (${remaining} remaining)</button>
+              </div>
+            ` : ''}
+          </section>
+
+          <section class="section-block">
+            <div class="section-header">
+              <h2 class="section-title">🔥 Trending Now</h2>
+              <button type="button" class="btn btn-secondary btn-sm" id="viewAllTrendingBtn">See Trending</button>
+            </div>
+            <div class="video-grid" id="homeTrendingGrid"></div>
+          </section>
+
+          <section class="section-block">
+            <div class="section-header">
+              <h2 class="section-title">Popular Creators</h2>
+              <span class="section-subtitle">Follow channels to build your Subscriptions feed</span>
+            </div>
+            <div class="creators-row" id="homeCreatorsRow"></div>
+          </section>
+
+          <section class="section-block">
+            <div class="section-header">
+              <h2 class="section-title">Recently Uploaded</h2>
+            </div>
+            <div class="video-grid" id="homeRecentGrid"></div>
+          </section>
+        `;
+
+        main.querySelectorAll('[data-chip]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.category = btn.getAttribute('data-chip') || 'All';
+            homeVisibleLimit = 8;
+            saveState();
+            renderHomeView(main);
+          });
+        });
+
+        document.getElementById('homeShortsShortcut')?.addEventListener('click', () => navigateTo('shorts', { shortIndex: 0 }));
+        document.getElementById('viewAllTrendingBtn')?.addEventListener('click', () => navigateTo('trending'));
+
+        const mainGrid = document.getElementById('homeMainGrid');
+        visible.forEach((v) => mainGrid?.appendChild(buildVideoCard(v)));
+
+        document.getElementById('loadMoreHomeBtn')?.addEventListener('click', () => {
+          homeVisibleLimit += 4;
+          renderHomeView(main);
+        });
+
+        const trendGrid = document.getElementById('homeTrendingGrid');
+        trendingTop.forEach((v) => trendGrid?.appendChild(buildVideoCard(v)));
+
+        const recentGrid = document.getElementById('homeRecentGrid');
+        recentTop.forEach((v) => recentGrid?.appendChild(buildVideoCard(v)));
+
+        const creatorsRow = document.getElementById('homeCreatorsRow');
+        CHANNELS.filter((c) => c.id !== 'ch-self').forEach((ch) => {
+          const isSub = (state.subscriptions || []).includes(ch.id);
+          const item = document.createElement('div');
+          item.className = 'creator-card';
+          item.innerHTML = `
+            <img src="${escapeHtml(ch.avatar)}" alt="${escapeHtml(ch.name)}" data-open-ch="${escapeHtml(ch.id)}" />
+            <div>
+              <div style="font-weight:700;font-size:0.94rem;cursor:pointer;" data-open-ch="${escapeHtml(ch.id)}">${escapeHtml(ch.name)}</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);">${formatViews(ch.subscribers).replace(' views', ' subscribers')}</div>
+            </div>
+            <button type="button" class="btn ${isSub ? 'btn-secondary' : 'btn-primary'} btn-sm" data-sub-ch="${escapeHtml(ch.id)}">
+              ${isSub ? 'Subscribed' : 'Subscribe'}
+            </button>
+          `;
+          item.querySelectorAll('[data-open-ch]').forEach((el) => {
+            el.addEventListener('click', () => navigateTo('channel', { channelId: ch.id, channelTab: 'Home' }));
+          });
+          item.querySelector('[data-sub-ch]')?.addEventListener('click', () => {
+            toggleSubscribe(ch.id);
+            renderHomeView(main);
+          });
+          creatorsRow?.appendChild(item);
+        });
+      }
+
+      /* =====================================================================
+         SHORTS VERTICAL 9:16 FEED VIEW
+         ===================================================================== */
+      function renderShortsView(main) {
+        const shorts = getShortsVideos();
+        if (!shorts.length) {
+          renderInfoPage(main, 'Shorts', 'No Shorts available right now.');
+          return;
+        }
+        if (activeShortIndex < 0) activeShortIndex = 0;
+        if (activeShortIndex >= shorts.length) activeShortIndex = shorts.length - 1;
+
+        const current = shorts[activeShortIndex];
+        const ch = getChannel(current.channelId);
+        const isLiked = (state.likedIds || []).includes(current.id);
+        const isDisliked = (state.dislikedIds || []).includes(current.id);
+        const isSub = (state.subscriptions || []).includes(ch.id);
+        const commentCount = ((state.commentsByVideo || {})[current.id] || []).length;
+
+        main.innerHTML = `
+          <div class="shorts-stage" id="shortsStage">
+            <div class="shorts-phone-frame" id="shortsFrame">
+              <iframe
+                id="shortIframe"
+                class="shorts-media"
+                src="${escapeHtml(getEmbedUrl(current, 1, 0))}"
+                title="${escapeHtml(current.title)}"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+              <div class="shorts-gradient-overlay"></div>
+
+              <div class="shorts-top-bar">
+                <span class="shorts-pill">VYBE Shorts • ${activeShortIndex + 1} / ${shorts.length}</span>
+                <button type="button" class="shorts-pill" id="shortPauseToggleBtn">⏸ Pause</button>
+              </div>
+
+              <div class="shorts-bottom-info">
+                <div class="shorts-creator-row">
+                  <img src="${escapeHtml(ch.avatar)}" alt="${escapeHtml(ch.name)}" id="shortChAvatar" style="cursor:pointer;" />
+                  <strong id="shortChName" style="cursor:pointer;font-size:0.9rem;">${escapeHtml(ch.name)}</strong>
+                  <button type="button" class="btn ${isSub ? 'btn-secondary' : 'btn-primary'} btn-sm" id="shortSubBtn">
+                    ${isSub ? 'Subscribed' : 'Subscribe'}
+                  </button>
+                </div>
+                <div style="font-size:0.92rem;font-weight:600;">${escapeHtml(current.title)}</div>
+                <div style="font-size:0.78rem;opacity:0.88;">♪ ${escapeHtml(current.audioTrack || 'VYBE Shorts Audio')}</div>
+              </div>
+
+              <div class="shorts-side-actions">
+                <button type="button" class="short-action-btn ${isLiked ? 'active' : ''}" id="shortLikeBtn">
+                  <span>👍</span>
+                  <span class="short-action-label">${isLiked ? 'Liked' : 'Like'}</span>
+                </button>
+                <button type="button" class="short-action-btn ${isDisliked ? 'active' : ''}" id="shortDislikeBtn">
+                  <span>👎</span>
+                  <span class="short-action-label">Dislike</span>
+                </button>
+                <button type="button" class="short-action-btn" id="shortCommentsBtn">
+                  <span>💬</span>
+                  <span class="short-action-label">${commentCount}</span>
+                </button>
+                <button type="button" class="short-action-btn" id="shortShareBtn">
+                  <span>↗</span>
+                  <span class="short-action-label">Share</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="shorts-nav-col">
+              <button type="button" class="btn btn-secondary" id="prevShortBtn">▲ Previous</button>
+              <button type="button" class="btn btn-primary" id="nextShortBtn">▼ Next</button>
+            </div>
+          </div>
+        `;
+
+        let paused = false;
+        const iframe = document.getElementById('shortIframe');
+        const pauseBtn = document.getElementById('shortPauseToggleBtn');
+        pauseBtn?.addEventListener('click', () => {
+          paused = !paused;
+          if (iframe) {
+            iframe.src = paused ? '' : getEmbedUrl(current, 1, 0);
+          }
+          pauseBtn.textContent = paused ? '▶ Resume' : '⏸ Pause';
+        });
+
+        const goPrev = () => {
+          activeShortIndex = (activeShortIndex - 1 + shorts.length) % shorts.length;
+          renderShortsView(main);
+        };
+        const goNext = () => {
+          activeShortIndex = (activeShortIndex + 1) % shorts.length;
+          renderShortsView(main);
+        };
+
+        document.getElementById('prevShortBtn')?.addEventListener('click', goPrev);
+        document.getElementById('nextShortBtn')?.addEventListener('click', goNext);
+
+        // Mouse wheel navigation
+        const stage = document.getElementById('shortsStage');
+        let wheelLock = false;
+        stage?.addEventListener('wheel', (e) => {
+          if (wheelLock) return;
+          wheelLock = true;
+          setTimeout(() => { wheelLock = false; }, 350);
+          if (e.deltaY > 25) goNext();
+          else if (e.deltaY < -25) goPrev();
+        }, { passive: true });
+
+        // Vertical swipe gesture support
+        const frame = document.getElementById('shortsFrame');
+        let touchStartY = 0;
+        frame?.addEventListener('touchstart', (e) => {
+          touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+        frame?.addEventListener('touchend', (e) => {
+          const dy = touchStartY - e.changedTouches[0].clientY;
+          if (dy > 55) goNext();
+          else if (dy < -55) goPrev();
+        }, { passive: true });
+
+        document.getElementById('shortChAvatar')?.addEventListener('click', () => navigateTo('channel', { channelId: ch.id }));
+        document.getElementById('shortChName')?.addEventListener('click', () => navigateTo('channel', { channelId: ch.id }));
+
+        document.getElementById('shortSubBtn')?.addEventListener('click', () => {
+          toggleSubscribe(ch.id);
+          renderShortsView(main);
+        });
+
+        document.getElementById('shortLikeBtn')?.addEventListener('click', () => {
+          const likes = new Set(state.likedIds || []);
+          const dislikes = new Set(state.dislikedIds || []);
+          dislikes.delete(current.id);
+          if (likes.has(current.id)) likes.delete(current.id);
+          else likes.add(current.id);
+          state.likedIds = Array.from(likes);
+          state.dislikedIds = Array.from(dislikes);
+          saveState();
+          renderShortsView(main);
+        });
+
+        document.getElementById('shortDislikeBtn')?.addEventListener('click', () => {
+          const dislikes = new Set(state.dislikedIds || []);
+          const likes = new Set(state.likedIds || []);
+          likes.delete(current.id);
+          if (dislikes.has(current.id)) dislikes.delete(current.id);
+          else dislikes.add(current.id);
+          state.dislikedIds = Array.from(dislikes);
+          state.likedIds = Array.from(likes);
+          saveState();
+          renderShortsView(main);
+        });
+
+        document.getElementById('shortCommentsBtn')?.addEventListener('click', () => {
+          openShortCommentsModal(current, () => renderShortsView(main));
+        });
+
+        document.getElementById('shortShareBtn')?.addEventListener('click', () => copyShareLink(current.id));
+      }
+
+      /* =====================================================================
+         WATCH PAGE VIEW (PLAYER, THEATER, AMBIENT, MINI PLAYER, COMMENTS)
+         ===================================================================== */
+      function renderWatchView(main) {
+        const allVideos = getAllVideos();
+        const video = allVideos.find((v) => v.id === state.watchId) || allVideos[0];
+        if (!video) {
+          renderNotFoundView(main);
+          return;
+        }
+
+        const ch = getChannel(video.channelId);
+        const isLiked = (state.likedIds || []).includes(video.id);
+        const isDisliked = (state.dislikedIds || []).includes(video.id);
+        const isSaved = (state.watchLaterIds || []).includes(video.id);
+        const isSub = (state.subscriptions || []).includes(ch.id);
+        const comments = ((state.commentsByVideo || {})[video.id] || []).slice();
+        const chapters = video.chapters && video.chapters.length ? video.chapters : [{ title: 'Full Video', startSec: 0 }];
+        const related = allVideos.filter((v) => v.id !== video.id && !v.isShort).slice(0, 8);
+        const hasLocalFile = Boolean(video.localVideoUrl);
+
+        recordHistoryProgress(video.id, 30);
+
+        main.innerHTML = `
+          <div class="watch-layout ${state.theaterMode ? 'theater' : ''}">
+            <div class="watch-primary">
+              <div class="${state.ambientGlow ? 'player-ambient-glow' : ''}">
+                <div class="player-stage" id="playerStage">
+                  ${hasLocalFile
+                    ? `<video id="localWatchVideo" class="watch-media" src="${escapeHtml(video.localVideoUrl)}" controls autoplay playsinline></video>`
+                    : `<iframe id="ytWatchFrame" class="watch-media" src="${escapeHtml(getEmbedUrl(video, 1, 0))}" title="${escapeHtml(video.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`
+                  }
+                  <div class="custom-controls">
+                    <div class="controls-row">
+                      <div class="controls-left">
+                        <span style="font-size:0.78rem;opacity:0.85;">${hasLocalFile ? 'Local Uploaded File Preview' : 'YouTube Stream'}</span>
+                      </div>
+                      <div class="controls-right">
+                        <button type="button" class="ctrl-btn ${state.autoplayNext ? 'active' : ''}" id="toggleAutoplayBtn">Autoplay: ${state.autoplayNext ? 'On' : 'Off'}</button>
+                        <button type="button" class="ctrl-btn ${state.theaterMode ? 'active' : ''}" id="toggleTheaterBtn">▭ Theater</button>
+                        <button type="button" class="ctrl-btn" id="openMiniBtn">⧉ Mini Player</button>
+                        <button type="button" class="ctrl-btn" id="fullscreenStageBtn">⛶ Fullscreen</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <h1 class="watch-title">${escapeHtml(video.title)}</h1>
+
+              <div class="watch-action-bar">
+                <div class="watch-channel-box">
+                  <img src="${escapeHtml(ch.avatar)}" alt="${escapeHtml(ch.name)}" id="watchChAvatar" />
+                  <div>
+                    <div style="display:flex;align-items:center;gap:6px;font-weight:700;cursor:pointer;" id="watchChName">
+                      <span>${escapeHtml(ch.name)}</span>
+                      ${ch.verified ? '<span class="verified-badge">✓</span>' : ''}
+                    </div>
+                    <div style="font-size:0.78rem;color:var(--text-muted);">${formatViews(ch.subscribers).replace(' views', ' subscribers')}</div>
+                  </div>
+                  <button type="button" class="btn ${isSub ? 'btn-secondary' : 'btn-primary'} btn-sm" id="watchSubBtn">
+                    ${isSub ? 'Subscribed' : 'Subscribe'}
+                  </button>
+                </div>
+
+                <div class="watch-buttons-group">
+                  <button type="button" class="btn ${isLiked ? 'btn-primary' : 'btn-secondary'} btn-sm" id="watchLikeBtn">👍 ${isLiked ? 'Liked' : 'Like'}</button>
+                  <button type="button" class="btn ${isDisliked ? 'btn-primary' : 'btn-secondary'} btn-sm" id="watchDislikeBtn">👎</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="watchShareBtn">↗ Share</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="watchSaveBtn">${isSaved ? '✓ Saved' : '🔖 Save'}</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="watchPlaylistBtn">📑 Playlist</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="watchDownloadBtn">⬇️ Download (Demo)</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="watchReportBtn">⚑ Report</button>
+                </div>
+              </div>
+
+              <div class="desc-box">
+                <div style="font-weight:600;margin-bottom:6px;">
+                  ${formatViews(video.views)} • ${formatDaysAgo(video.uploadedDaysAgo)} • ${escapeHtml(video.category || 'General')}
+                </div>
+                <div class="desc-text" id="watchDescText">${escapeHtml(video.description || '')}</div>
+                <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">
+                  ${(video.tags || []).map((t) => `<span style="font-size:0.78rem;color:var(--accent-secondary);">#${escapeHtml(t)}</span>`).join(' ')}
+                </div>
+                <div class="chapters-list">
+                  ${chapters.map((c) => `
+                    <button type="button" class="chapter-chip" data-chap-sec="${c.startSec}">
+                      ${formatSec(c.startSec)} — ${escapeHtml(c.title)}
+                    </button>
+                  `).join('')}
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" style="margin-top:10px;" id="toggleDescBtn">Show More</button>
+              </div>
+
+              <div class="comments-section">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                  <h2 style="font-size:1.05rem;font-weight:700;">${comments.length} Comments</h2>
+                </div>
+                <form id="commentForm" style="display:flex;gap:10px;margin-bottom:18px;">
+                  <input type="text" id="commentInput" class="form-control" placeholder="Add a public comment..." required />
+                  <button type="submit" class="btn btn-primary btn-sm">Comment</button>
+                </form>
+                <div id="commentsList">
+                  ${comments.map((c) => `
+                    <div class="comment-card" data-cid="${escapeHtml(c.id)}">
+                      <img src="${escapeHtml(state.user?.avatar || 'https://placehold.co/80x80/6366f1/ffffff?text=V')}" alt="" />
+                      <div style="flex:1;min-width:0;">
+                        <div style="font-size:0.84rem;font-weight:600;">${escapeHtml(c.author)} <span style="color:var(--text-muted);font-weight:400;">• ${escapeHtml(c.createdAt)}</span></div>
+                        <p style="font-size:0.88rem;margin:4px 0 6px;">${escapeHtml(c.text)}</p>
+                        <div style="display:flex;gap:10px;align-items:center;">
+                          <button type="button" class="btn btn-secondary btn-sm c-like-btn">👍 ${c.likes || 0}</button>
+                          <button type="button" class="btn btn-secondary btn-sm c-reply-toggle">Reply</button>
+                          <button type="button" class="btn btn-secondary btn-sm c-del-btn">Delete</button>
+                        </div>
+                        <div class="reply-box">
+                          ${(c.replies || []).map((r) => `
+                            <div style="font-size:0.82rem;"><strong>${escapeHtml(r.author)}</strong>: ${escapeHtml(r.text)}</div>
+                          `).join('')}
+                          <form class="c-reply-form" style="display:flex;gap:6px;">
+                            <input type="text" class="form-control" placeholder="Write a reply..." style="padding:6px 10px;font-size:0.82rem;" required />
+                            <button type="submit" class="btn btn-secondary btn-sm">Reply</button>
+                          </form>
+                        </div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <aside class="watch-secondary">
+              <h3 style="font-size:0.98rem;font-weight:700;margin-bottom:12px;">Up Next &amp; Related</h3>
+              ${related.map((rel) => {
+                const relCh = getChannel(rel.channelId);
+                return `
+                  <div class="related-card" data-rel-id="${escapeHtml(rel.id)}">
+                    <div class="related-thumb">
+                      <img src="${escapeHtml(getVideoThumb(rel))}" alt="${escapeHtml(rel.title)}" loading="lazy" />
+                      <span class="duration-badge">${escapeHtml(rel.duration || '10:00')}</span>
+                    </div>
+                    <div style="flex:1;min-width:0;">
+                      <div style="font-size:0.86rem;font-weight:600;line-height:1.3;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${escapeHtml(rel.title)}</div>
+                      <div style="font-size:0.78rem;color:var(--text-secondary);">${escapeHtml(relCh.name)}</div>
+                      <div style="font-size:0.74rem;color:var(--text-muted);">${formatViews(rel.views)}</div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </aside>
+          </div>
+        `;
+
+        document.getElementById('watchChAvatar')?.addEventListener('click', () => navigateTo('channel', { channelId: ch.id }));
+        document.getElementById('watchChName')?.addEventListener('click', () => navigateTo('channel', { channelId: ch.id }));
+        document.getElementById('watchSubBtn')?.addEventListener('click', () => {
+          toggleSubscribe(ch.id);
+          renderWatchView(main);
+        });
+
+        document.getElementById('watchLikeBtn')?.addEventListener('click', () => {
+          const likes = new Set(state.likedIds || []);
+          const dislikes = new Set(state.dislikedIds || []);
+          dislikes.delete(video.id);
+          if (likes.has(video.id)) likes.delete(video.id);
+          else likes.add(video.id);
+          state.likedIds = Array.from(likes);
+          state.dislikedIds = Array.from(dislikes);
+          saveState();
+          renderWatchView(main);
+        });
+
+        document.getElementById('watchDislikeBtn')?.addEventListener('click', () => {
+          const dislikes = new Set(state.dislikedIds || []);
+          const likes = new Set(state.likedIds || []);
+          likes.delete(video.id);
+          if (dislikes.has(video.id)) dislikes.delete(video.id);
+          else dislikes.add(video.id);
+          state.dislikedIds = Array.from(dislikes);
+          state.likedIds = Array.from(likes);
+          saveState();
+          renderWatchView(main);
+        });
+
+        document.getElementById('watchShareBtn')?.addEventListener('click', () => copyShareLink(video.id));
+        document.getElementById('watchSaveBtn')?.addEventListener('click', () => {
+          toggleWatchLater(video.id);
+          renderWatchView(main);
+        });
+        document.getElementById('watchPlaylistBtn')?.addEventListener('click', () => openPlaylistModal(video.id));
+        document.getElementById('watchDownloadBtn')?.addEventListener('click', () => {
+          showToast('Offline download is a demo feature; saved to Watch Later.');
+        });
+        document.getElementById('watchReportBtn')?.addEventListener('click', () => openReportModal(video.title));
+
+        document.getElementById('toggleDescBtn')?.addEventListener('click', (e) => {
+          const txt = document.getElementById('watchDescText');
+          const expanded = txt?.classList.toggle('expanded');
+          e.currentTarget.textContent = expanded ? 'Show Less' : 'Show More';
+        });
+
+        document.querySelectorAll('[data-chap-sec]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const sec = Number(btn.getAttribute('data-chap-sec') || 0);
+            const localVid = document.getElementById('localWatchVideo');
+            const ytFrame = document.getElementById('ytWatchFrame');
+            if (localVid) {
+              localVid.currentTime = sec;
+              localVid.play().catch(() => {});
+            } else if (ytFrame && video.youtubeId) {
+              ytFrame.src = `${ytEmbed(video.youtubeId, 1, 0)}&start=${sec}`;
+            }
+          });
+        });
+
+        document.getElementById('toggleAutoplayBtn')?.addEventListener('click', () => {
+          state.autoplayNext = !state.autoplayNext;
+          saveState();
+          renderWatchView(main);
+        });
+
+        document.getElementById('toggleTheaterBtn')?.addEventListener('click', () => {
+          state.theaterMode = !state.theaterMode;
+          saveState();
+          renderWatchView(main);
+        });
+
+        document.getElementById('openMiniBtn')?.addEventListener('click', () => openMiniPlayer(video));
+
+        document.getElementById('fullscreenStageBtn')?.addEventListener('click', async () => {
+          const stage = document.getElementById('playerStage');
+          try {
+            if (!document.fullscreenElement && stage?.requestFullscreen) await stage.requestFullscreen();
+            else if (document.exitFullscreen) await document.exitFullscreen();
+          } catch (err) {
+            showToast('Fullscreen toggled via player.');
+          }
+        });
+
+        // Comments form & actions
+        document.getElementById('commentForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = document.getElementById('commentInput');
+          const text = input?.value.trim();
+          if (!text) return;
+          const list = (state.commentsByVideo || {})[video.id] || [];
+          list.unshift({
+            id: `c-${Date.now()}`,
+            author: `${state.user?.firstName || 'VYBE'} ${state.user?.lastName || 'User'}`.trim(),
+            handle: state.user?.username || '@vybeuser',
+            text,
+            likes: 0,
+            createdAt: 'Just now',
+            replies: []
+          });
+          state.commentsByVideo = { ...(state.commentsByVideo || {}), [video.id]: list };
+          saveState();
+          pushNotification(`New comment posted on "${video.title}".`);
+          renderWatchView(main);
+        });
+
+        document.querySelectorAll('.comment-card').forEach((card) => {
+          const cid = card.getAttribute('data-cid');
+          card.querySelector('.c-like-btn')?.addEventListener('click', () => {
+            const list = (state.commentsByVideo || {})[video.id] || [];
+            const item = list.find((x) => x.id === cid);
+            if (item) {
+              item.likes = (item.likes || 0) + 1;
+              saveState();
+              renderWatchView(main);
+            }
+          });
+          card.querySelector('.c-del-btn')?.addEventListener('click', () => {
+            const list = ((state.commentsByVideo || {})[video.id] || []).filter((x) => x.id !== cid);
+            state.commentsByVideo = { ...(state.commentsByVideo || {}), [video.id]: list };
+            saveState();
+            showToast('Comment deleted');
+            renderWatchView(main);
+          });
+          card.querySelector('.c-reply-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const inp = e.currentTarget.querySelector('input');
+            const rText = inp?.value.trim();
+            if (!rText) return;
+            const list = (state.commentsByVideo || {})[video.id] || [];
+            const item = list.find((x) => x.id === cid);
+            if (item) {
+              item.replies = item.replies || [];
+              item.replies.push({ id: `r-${Date.now()}`, author: state.user?.firstName || 'VYBE User', text: rText, createdAt: 'Just now' });
+              saveState();
+              renderWatchView(main);
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-rel-id]').forEach((relCard) => {
+          relCard.addEventListener('click', () => navigateTo('watch', { videoId: relCard.getAttribute('data-rel-id') }));
+        });
+      }
+
+      /* =====================================================================
+         MINI PLAYER CONTROLS
+         ===================================================================== */
+      function openMiniPlayer(video) {
+        const dock = document.getElementById('miniPlayerDock');
+        const mTitle = document.getElementById('miniPlayerTitle');
+        const mIframe = document.getElementById('miniIframeEl');
+        const mVideo = document.getElementById('miniVideoEl');
+        if (!dock || !mTitle) return;
+
+        mTitle.textContent = video.title;
+        if (video.localVideoUrl && mVideo) {
+          if (mIframe) { mIframe.style.display = 'none'; mIframe.src = ''; }
+          mVideo.style.display = 'block';
+          mVideo.src = video.localVideoUrl;
+          mVideo.play().catch(() => {});
+        } else if (mIframe) {
+          if (mVideo) { mVideo.pause(); mVideo.style.display = 'none'; mVideo.removeAttribute('src'); }
+          mIframe.style.display = 'block';
+          mIframe.src = getEmbedUrl(video, 1, 0);
+        }
+
+        dock.classList.add('visible');
+        document.getElementById('miniExpandBtn')?.addEventListener('click', () => {
+          closeMiniPlayer();
+          navigateTo('watch', { videoId: video.id });
+        }, { once: true });
+        navigateTo('home');
+      }
+
+      function closeMiniPlayer() {
+        const dock = document.getElementById('miniPlayerDock');
+        const mIframe = document.getElementById('miniIframeEl');
+        const mVideo = document.getElementById('miniVideoEl');
+        if (mIframe) mIframe.src = '';
+        if (mVideo) mVideo.pause();
+        dock?.classList.remove('visible');
+      }
+
+      /* =====================================================================
+         TRENDING, SUBSCRIPTIONS, YOU LIBRARY, HISTORY, PLAYLISTS, CHANNEL
+         ===================================================================== */
+      function renderTrendingView(main) {
+        const cats = ['All', 'Music', 'Gaming', 'Movies', 'News', 'Sports', 'Entertainment', 'Education'];
+        const activeCat = cats.includes(state.category) ? state.category : 'All';
+        const list = getFeedVideos()
+          .filter((v) => activeCat === 'All' || v.category === activeCat)
+          .sort((a, b) => (b.trendingScore || 0) - (a.trendingScore || 0));
+
+        main.innerHTML = `
+          <div class="section-header">
+            <h1 class="section-title">🔥 Trending on VYBE</h1>
+          </div>
+          <div class="chips-bar" style="position:static;padding-top:0;">
+            ${cats.map((c) => `<button type="button" class="chip-btn ${activeCat === c ? 'active' : ''}" data-tcat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join('')}
+          </div>
+          <div class="video-grid" id="trendingGrid"></div>
+        `;
+        main.querySelectorAll('[data-tcat]').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.category = b.getAttribute('data-tcat') || 'All';
+            saveState();
+            renderTrendingView(main);
+          });
+        });
+        const grid = document.getElementById('trendingGrid');
+        list.forEach((v) => grid?.appendChild(buildVideoCard(v)));
+      }
+
+      function renderSubscriptionsView(main) {
+        const subIds = state.subscriptions || [];
+        const subChannels = CHANNELS.filter((c) => subIds.includes(c.id));
+        const subVideos = getAllVideos().filter((v) => subIds.includes(v.channelId));
+
+        main.innerHTML = `
+          <div class="section-header">
+            <h1 class="section-title">📺 Subscriptions (${subChannels.length})</h1>
+            <input type="search" id="subFilterInput" class="form-control" placeholder="Filter subscribed channels..." style="max-width:260px;" />
+          </div>
+          <div class="creators-row" id="subChannelsRow" style="margin-bottom:24px;"></div>
+          <h2 class="section-title" style="margin-bottom:14px;">Latest from Subscribed Channels</h2>
+          <div class="video-grid" id="subVideosGrid"></div>
+        `;
+
+        const drawSubs = (q = '') => {
+          const row = document.getElementById('subChannelsRow');
+          if (!row) return;
+          row.innerHTML = '';
+          const filteredCh = subChannels.filter((c) => c.name.toLowerCase().includes(q.toLowerCase()));
+          if (!filteredCh.length) {
+            row.innerHTML = `<div class="surface-card" style="grid-column:1/-1;">No matching subscriptions.</div>`;
+          }
+          filteredCh.forEach((ch) => {
+            const card = document.createElement('div');
+            card.className = 'creator-card';
+            card.innerHTML = `
+              <img src="${escapeHtml(ch.avatar)}" alt="${escapeHtml(ch.name)}" />
+              <div style="font-weight:700;cursor:pointer;" class="ch-link">${escapeHtml(ch.name)}</div>
+              <button type="button" class="btn btn-secondary btn-sm unsub-btn">Unsubscribe</button>
+            `;
+            card.querySelector('img')?.addEventListener('click', () => navigateTo('channel', { channelId: ch.id }));
+            card.querySelector('.ch-link')?.addEventListener('click', () => navigateTo('channel', { channelId: ch.id }));
+            card.querySelector('.unsub-btn')?.addEventListener('click', () => {
+              toggleSubscribe(ch.id);
+              renderSubscriptionsView(main);
+            });
+            row.appendChild(card);
+          });
+        };
+
+        drawSubs('');
+        document.getElementById('subFilterInput')?.addEventListener('input', (e) => drawSubs(e.target.value));
+
+        const vGrid = document.getElementById('subVideosGrid');
+        subVideos.forEach((v) => vGrid?.appendChild(buildVideoCard(v)));
+      }
+
+      function renderYouLibraryView(main) {
+        const all = getAllVideos();
+        const histIds = (state.history || []).map((h) => h.videoId);
+        const histVideos = histIds.map((id) => all.find((v) => v.id === id)).filter(Boolean);
+        const wlVideos = (state.watchLaterIds || []).map((id) => all.find((v) => v.id === id)).filter(Boolean);
+        const likedVideos = (state.likedIds || []).map((id) => all.find((v) => v.id === id)).filter(Boolean);
+
+        main.innerHTML = `
+          <div class="surface-card" style="margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <img src="${escapeHtml(state.user?.avatar || '')}" alt="" style="width:64px;height:64px;border-radius:9999px;object-fit:cover;" />
+              <div>
+                <h1 style="font-size:1.25rem;font-weight:800;">${escapeHtml(state.user?.firstName || 'Alex')} ${escapeHtml(state.user?.lastName || 'Creator')}</h1>
+                <div style="font-size:0.84rem;color:var(--text-secondary);">${escapeHtml(state.user?.username || '@vybecreator')} • ${escapeHtml(state.user?.email || '')}</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" id="youChannelBtn">Your Channel</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="youStudioBtn">VYBE Studio</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="youPlaylistsBtn">Playlists (${(state.playlists || []).length})</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="youSettingsBtn">Settings</button>
+            </div>
+          </div>
+
+          <section class="section-block">
+            <div class="section-header">
+              <h2 class="section-title">🕒 History</h2>
+              <button type="button" class="btn btn-secondary btn-sm" id="youSeeAllHist">See All</button>
+            </div>
+            <div class="video-grid" id="youHistGrid"></div>
+          </section>
+
+          <section class="section-block">
+            <div class="section-header">
+              <h2 class="section-title">🔖 Watch Later</h2>
+              <button type="button" class="btn btn-secondary btn-sm" id="youSeeAllWl">See All</button>
+            </div>
+            <div class="video-grid" id="youWlGrid"></div>
+          </section>
+
+          <section class="section-block">
+            <div class="section-header">
+              <h2 class="section-title">👍 Liked Videos</h2>
+              <button type="button" class="btn btn-secondary btn-sm" id="youSeeAllLiked">See All</button>
+            </div>
+            <div class="video-grid" id="youLikedGrid"></div>
+          </section>
+        `;
+
+        document.getElementById('youChannelBtn')?.addEventListener('click', () => navigateTo('channel', { channelId: 'ch-self' }));
+        document.getElementById('youStudioBtn')?.addEventListener('click', () => navigateTo('studio'));
+        document.getElementById('youPlaylistsBtn')?.addEventListener('click', () => navigateTo('playlists'));
+        document.getElementById('youSettingsBtn')?.addEventListener('click', () => navigateTo('settings'));
+        document.getElementById('youSeeAllHist')?.addEventListener('click', () => navigateTo('history'));
+        document.getElementById('youSeeAllWl')?.addEventListener('click', () => navigateTo('watch-later'));
+        document.getElementById('youSeeAllLiked')?.addEventListener('click', () => navigateTo('liked'));
+
+        histVideos.slice(0, 4).forEach((v) => document.getElementById('youHistGrid')?.appendChild(buildVideoCard(v)));
+        wlVideos.slice(0, 4).forEach((v) => document.getElementById('youWlGrid')?.appendChild(buildVideoCard(v)));
+        likedVideos.slice(0, 4).forEach((v) => document.getElementById('youLikedGrid')?.appendChild(buildVideoCard(v)));
+      }
+
+      function renderHistoryView(main) {
+        const all = getAllVideos();
+        const videos = (state.history || []).map((h) => all.find((v) => v.id === h.videoId)).filter(Boolean);
+        main.innerHTML = `
+          <div class="section-header">
+            <h1 class="section-title">🕒 Watch History</h1>
+            <button type="button" class="btn btn-secondary btn-sm" id="clearHistoryBtn">Clear History</button>
+          </div>
+          <div class="video-grid" id="historyGrid"></div>
+        `;
+        document.getElementById('clearHistoryBtn')?.addEventListener('click', () => {
+          state.history = [];
+          saveState();
+          showToast('Watch history cleared');
+          renderHistoryView(main);
+        });
+        const g = document.getElementById('historyGrid');
+        if (!videos.length) g.innerHTML = `<div class="surface-card" style="grid-column:1/-1;">No watched videos yet.</div>`;
+        videos.forEach((v) => g?.appendChild(buildVideoCard(v)));
+      }
+
+      function renderVideoListPage(main, title, subtitle, ids) {
+        const all = getAllVideos();
+        const videos = ids.map((id) => all.find((v) => v.id === id)).filter(Boolean);
+        main.innerHTML = `
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">${escapeHtml(title)}</h1>
+              <p class="section-subtitle">${escapeHtml(subtitle)}</p>
+            </div>
+          </div>
+          <div class="video-grid" id="listPageGrid"></div>
+        `;
+        const g = document.getElementById('listPageGrid');
+        if (!videos.length) g.innerHTML = `<div class="surface-card" style="grid-column:1/-1;">No videos in this list yet.</div>`;
+        videos.forEach((v) => g?.appendChild(buildVideoCard(v)));
+      }
+
+      function renderPlaylistsView(main) {
+        const all = getAllVideos();
+        const playlists = state.playlists || [];
+
+        main.innerHTML = `
+          <div class="section-header">
+            <h1 class="section-title">📑 Playlists (${playlists.length})</h1>
+          </div>
+
+          <form class="surface-card" id="createPlaylistForm" style="margin-bottom:22px;">
+            <h2 style="font-size:1rem;font-weight:700;margin-bottom:12px;">Create New Playlist</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="plTitleInput">Title</label>
+                <input type="text" id="plTitleInput" class="form-control" placeholder="e.g., Weekend Focus" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="plPrivacySelect">Privacy</label>
+                <select id="plPrivacySelect" class="form-control">
+                  <option value="Public">Public</option>
+                  <option value="Private">Private</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="plDescInput">Description</label>
+                <input type="text" id="plDescInput" class="form-control" placeholder="Optional description..." />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Create Playlist</button>
+          </form>
+
+          <div id="playlistsContainer" style="display:flex;flex-direction:column;gap:18px;">
+            ${playlists.map((pl) => {
+              const items = (pl.videoIds || []).map((id) => all.find((v) => v.id === id)).filter(Boolean);
+              return `
+                <div class="surface-card" data-pl-id="${escapeHtml(pl.id)}">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+                    <div>
+                      <h3 style="font-size:1.05rem;font-weight:700;">${escapeHtml(pl.title)} <span class="brand-pill">${escapeHtml(pl.privacy)}</span></h3>
+                      <p style="font-size:0.82rem;color:var(--text-secondary);">${escapeHtml(pl.description || '')} • ${items.length} videos</p>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                      ${items.length ? `<button type="button" class="btn btn-primary btn-sm pl-play-btn">▶ Play All</button>` : ''}
+                      <button type="button" class="btn btn-secondary btn-sm pl-rename-btn">Rename</button>
+                      <button type="button" class="btn btn-secondary btn-sm pl-del-btn">Delete</button>
+                    </div>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    ${items.map((v, idx) => `
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:8px;background:var(--bg-app);">
+                        <span style="font-size:0.86rem;font-weight:500;cursor:pointer;" class="pl-item-title" data-vid="${escapeHtml(v.id)}">${idx + 1}. ${escapeHtml(v.title)}</span>
+                        <div style="display:flex;gap:6px;">
+                          <button type="button" class="btn btn-secondary btn-sm pl-up-btn" data-vid="${escapeHtml(v.id)}">↑</button>
+                          <button type="button" class="btn btn-secondary btn-sm pl-down-btn" data-vid="${escapeHtml(v.id)}">↓</button>
+                          <button type="button" class="btn btn-secondary btn-sm pl-rem-btn" data-vid="${escapeHtml(v.id)}">Remove</button>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        document.getElementById('createPlaylistForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = document.getElementById('plTitleInput')?.value.trim();
+          const privacy = document.getElementById('plPrivacySelect')?.value || 'Public';
+          const description = document.getElementById('plDescInput')?.value.trim() || '';
+          if (!title) return;
+          state.playlists.push({
+            id: `pl-${Date.now()}`,
+            title,
+            description,
+            privacy,
+            videoIds: []
+          });
+          saveState();
+          showToast('Playlist created');
+          renderPlaylistsView(main);
+        });
+
+        document.querySelectorAll('[data-pl-id]').forEach((box) => {
+          const plId = box.getAttribute('data-pl-id');
+          const pl = state.playlists.find((p) => p.id === plId);
+          if (!pl) return;
+
+          box.querySelector('.pl-play-btn')?.addEventListener('click', () => {
+            if (pl.videoIds.length) navigateTo('watch', { videoId: pl.videoIds[0] });
+          });
+
+          box.querySelector('.pl-rename-btn')?.addEventListener('click', () => {
+            pl.title = `${pl.title} (Edited)`;
+            saveState();
+            renderPlaylistsView(main);
+          });
+
+          box.querySelector('.pl-del-btn')?.addEventListener('click', () => {
+            state.playlists = state.playlists.filter((p) => p.id !== plId);
+            saveState();
+            showToast('Playlist deleted');
+            renderPlaylistsView(main);
+          });
+
+          box.querySelectorAll('.pl-item-title').forEach((el) => {
+            el.addEventListener('click', () => navigateTo('watch', { videoId: el.getAttribute('data-vid') }));
+          });
+
+          box.querySelectorAll('.pl-rem-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const vid = btn.getAttribute('data-vid');
+              pl.videoIds = pl.videoIds.filter((id) => id !== vid);
+              saveState();
+              renderPlaylistsView(main);
+            });
+          });
+
+          box.querySelectorAll('.pl-up-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const vid = btn.getAttribute('data-vid');
+              const i = pl.videoIds.indexOf(vid);
+              if (i > 0) {
+                [pl.videoIds[i - 1], pl.videoIds[i]] = [pl.videoIds[i], pl.videoIds[i - 1]];
+                saveState();
+                renderPlaylistsView(main);
+              }
+            });
+          });
+
+          box.querySelectorAll('.pl-down-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const vid = btn.getAttribute('data-vid');
+              const i = pl.videoIds.indexOf(vid);
+              if (i >= 0 && i < pl.videoIds.length - 1) {
+                [pl.videoIds[i + 1], pl.videoIds[i]] = [pl.videoIds[i], pl.videoIds[i + 1]];
+                saveState();
+                renderPlaylistsView(main);
+              }
+            });
+          });
+        });
+      }
+
+      function renderChannelView(main) {
+        const ch = getChannel(state.channelId || 'ch-self');
+        const tabs = ['Home', 'Videos', 'Shorts', 'Live', 'Playlists', 'Community', 'About'];
+        const activeTab = tabs.includes(state.channelTab) ? state.channelTab : 'Home';
+        const isSub = (state.subscriptions || []).includes(ch.id);
+        const chVideos = getAllVideos().filter((v) => v.channelId === ch.id);
+
+        main.innerHTML = `
+          <img class="channel-banner" src="${escapeHtml(ch.banner)}" alt="${escapeHtml(ch.name)} Banner" />
+          <div class="channel-header-row">
+            <div class="channel-identity">
+              <img src="${escapeHtml(ch.avatar)}" alt="${escapeHtml(ch.name)}" />
+              <div>
+                <h1 style="font-size:1.35rem;font-weight:800;display:flex;align-items:center;gap:6px;">
+                  ${escapeHtml(ch.name)}
+                  ${ch.verified ? '<span class="verified-badge">✓</span>' : ''}
+                </h1>
+                <div style="font-size:0.84rem;color:var(--text-secondary);">
+                  ${escapeHtml(ch.handle)} • ${formatViews(ch.subscribers).replace(' views', ' subscribers')} • ${formatViews(ch.totalViews)}
+                </div>
+                <p style="font-size:0.84rem;color:var(--text-muted);margin-top:4px;">${escapeHtml(ch.description)}</p>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn ${isSub ? 'btn-secondary' : 'btn-primary'}" id="chSubBtn">${isSub ? 'Subscribed' : 'Subscribe'}</button>
+              <button type="button" class="btn btn-secondary" id="chJoinBtn">Join (Demo)</button>
+              <button type="button" class="btn btn-secondary" id="chShareBtn">Share Channel</button>
+            </div>
+          </div>
+
+          <div class="tabs-row">
+            ${tabs.map((t) => `<button type="button" class="tab-btn ${activeTab === t ? 'active' : ''}" data-ctab="${escapeHtml(t)}">${escapeHtml(t)}</button>`).join('')}
+          </div>
+
+          <div id="channelTabContent"></div>
+        `;
+
+        document.querySelectorAll('[data-ctab]').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.channelTab = b.getAttribute('data-ctab') || 'Home';
+            saveState();
+            renderChannelView(main);
+          });
+        });
+
+        document.getElementById('chSubBtn')?.addEventListener('click', () => {
+          toggleSubscribe(ch.id);
+          renderChannelView(main);
+        });
+        document.getElementById('chJoinBtn')?.addEventListener('click', () => showToast('Channel memberships are simulated in this demo.'));
+        document.getElementById('chShareBtn')?.addEventListener('click', () => copyShareLink(ch.id));
+
+        const content = document.getElementById('channelTabContent');
+        if (!content) return;
+
+        if (activeTab === 'About') {
+          content.innerHTML = `
+            <div class="surface-card">
+              <h3 style="font-weight:700;margin-bottom:8px;">About ${escapeHtml(ch.name)}</h3>
+              <p style="color:var(--text-secondary);margin-bottom:10px;">${escapeHtml(ch.description)}</p>
+              <p style="font-size:0.84rem;color:var(--text-muted);">Handle: ${escapeHtml(ch.handle)} • Total Views: ${formatViews(ch.totalViews)}</p>
+            </div>
+          `;
+        } else if (activeTab === 'Community') {
+          content.innerHTML = `
+            <div class="surface-card">
+              <h3 style="font-weight:700;margin-bottom:8px;">Community Updates</h3>
+              <p style="color:var(--text-secondary);">Welcome to ${escapeHtml(ch.name)} on VYBE! Explore videos and Shorts above.</p>
+            </div>
+          `;
+        } else {
+          const grid = document.createElement('div');
+          grid.className = 'video-grid';
+          const subset = activeTab === 'Shorts'
+            ? chVideos.filter((v) => v.isShort)
+            : activeTab === 'Live'
+              ? chVideos.filter((v) => v.category === 'Live')
+              : chVideos;
+          const items = subset.length ? subset : getFeedVideos().slice(0, 4);
+          items.forEach((v) => grid.appendChild(buildVideoCard(v)));
+          content.appendChild(grid);
+        }
+      }
+
+      /* =====================================================================
+         UPLOAD & VYBE STUDIO
+         ===================================================================== */
+      function renderUploadView(main) {
+        let localVideoUrl = '';
+        let localThumbUrl = 'https://placehold.co/640x360/312e81/e0e7ff?text=VYBE+Upload+Preview';
+
+        main.innerHTML = `
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">⬆️ Upload Video to VYBE</h1>
+              <p class="section-subtitle">Local browser object URL preview &amp; metadata persistence. Global hosting and transcoding require a backend &amp; cloud storage.</p>
+            </div>
+          </div>
+
+          <div class="watch-layout">
+            <form class="surface-card" id="uploadForm">
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label class="form-label" for="upVideoFile">Select Video File (Local Preview)</label>
+                  <input type="file" id="upVideoFile" class="form-control" accept="video/*" />
+                </div>
+                <div class="form-group full">
+                  <label class="form-label" for="upThumbFile">Select Thumbnail Image</label>
+                  <input type="file" id="upThumbFile" class="form-control" accept="image/*" />
+                </div>
+                <div class="form-group full">
+                  <label class="form-label" for="upTitle">Video Title *</label>
+                  <input type="text" id="upTitle" class="form-control" placeholder="Enter video title" required />
+                </div>
+                <div class="form-group full">
+                  <label class="form-label" for="upDesc">Description</label>
+                  <textarea id="upDesc" class="form-control" rows="3" placeholder="Describe your video..."></textarea>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="upCategory">Category</label>
+                  <select id="upCategory" class="form-control">
+                    ${CATEGORIES.filter((c) => c !== 'All').map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="upVisibility">Visibility</label>
+                  <select id="upVisibility" class="form-control">
+                    <option value="Public">Public</option>
+                    <option value="Unlisted">Unlisted</option>
+                    <option value="Private">Private</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="upAudience">Audience</label>
+                  <select id="upAudience" class="form-control">
+                    <option value="General Audience">General Audience</option>
+                    <option value="Age-Restricted (18+)">Age-Restricted (18+)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="upTags">Tags (comma separated)</label>
+                  <input type="text" id="upTags" class="form-control" placeholder="vybe, demo, creator" />
+                </div>
+              </div>
+
+              <div id="upProgressBox" style="display:none;margin:10px 0;">
+                <div style="height:8px;border-radius:9999px;background:var(--bg-app);overflow:hidden;">
+                  <div id="upProgressBar" style="width:0%;height:100%;background:var(--accent-gradient);transition:width 150ms;"></div>
+                </div>
+                <div id="upProgressText" style="font-size:0.78rem;color:var(--text-secondary);margin-top:4px;"></div>
+              </div>
+
+              <div style="display:flex;gap:10px;margin-top:8px;">
+                <button type="submit" class="btn btn-primary" id="upPublishBtn">Publish Local Entry</button>
+                <button type="button" class="btn btn-secondary" id="upDraftBtn">Save Draft</button>
+              </div>
+            </form>
+
+            <div class="surface-card">
+              <h3 style="font-weight:700;margin-bottom:10px;">Live Preview</h3>
+              <img id="upPreviewImg" src="${escapeHtml(localThumbUrl)}" alt="Thumbnail preview" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-md);margin-bottom:10px;" />
+              <video id="upPreviewVid" controls playsinline style="width:100%;aspect-ratio:16/9;border-radius:var(--radius-md);background:#000;"></video>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('upVideoFile')?.addEventListener('change', (e) => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          if (!f.type.startsWith('video/')) {
+            showToast('Please choose a valid video file.');
+            return;
+          }
+          localVideoUrl = URL.createObjectURL(f);
+          const pv = document.getElementById('upPreviewVid');
+          if (pv) pv.src = localVideoUrl;
+          showToast(`Loaded "${f.name}"`);
+        });
+
+        document.getElementById('upThumbFile')?.addEventListener('change', (e) => {
+          const f = e.target.files?.[0];
+          if (!f || !f.type.startsWith('image/')) {
+            showToast('Please choose a valid image file.');
+            return;
+          }
+          localThumbUrl = URL.createObjectURL(f);
+          const pi = document.getElementById('upPreviewImg');
+          if (pi) pi.src = localThumbUrl;
+        });
+
+        document.getElementById('upDraftBtn')?.addEventListener('click', () => {
+          state.draftUpload = {
+            title: document.getElementById('upTitle')?.value || '',
+            description: document.getElementById('upDesc')?.value || ''
+          };
+          saveState();
+          showToast('Draft saved to localStorage');
+        });
+
+        document.getElementById('uploadForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = document.getElementById('upTitle')?.value.trim();
+          if (!title) return;
+          const desc = document.getElementById('upDesc')?.value.trim() || 'Local VYBE Studio entry.';
+          const category = document.getElementById('upCategory')?.value || 'Technology';
+          const visibility = document.getElementById('upVisibility')?.value || 'Public';
+          const tags = (document.getElementById('upTags')?.value || '').split(',').map((t) => t.trim()).filter(Boolean);
+
+          const pBox = document.getElementById('upProgressBox');
+          const pBar = document.getElementById('upProgressBar');
+          const pTxt = document.getElementById('upProgressText');
+          const pBtn = document.getElementById('upPublishBtn');
+          if (pBox) pBox.style.display = 'block';
+          if (pBtn) pBtn.disabled = true;
+
+          let pct = 0;
+          const iv = setInterval(() => {
+            pct += 25;
+            if (pBar) pBar.style.width = `${pct}%`;
+            if (pTxt) pTxt.textContent = `Saving local metadata (${visibility})... ${pct}%`;
+            if (pct >= 100) {
+              clearInterval(iv);
+              const newVid = {
+                id: `custom-${Date.now()}`,
+                youtubeId: localVideoUrl ? '' : 'LcfzAoemPFs',
+                localVideoUrl: localVideoUrl || '',
+                title,
+                description: desc,
+                channelId: 'ch-self',
+                category,
+                visibility,
+                duration: '05:00',
+                durationSec: 300,
+                views: 1,
+                uploadedDaysAgo: 0,
+                trendingScore: 80,
+                isShort: false,
+                thumb: localThumbUrl || ytThumb('LcfzAoemPFs'),
+                tags: tags.length ? tags : ['vybe', 'upload']
+              };
+              state.customVideos = [newVid, ...(state.customVideos || [])];
+              saveState();
+              pushNotification(`Local entry "${title}" added to Your Videos.`);
+              showToast('Saved locally in VYBE');
+              navigateTo('studio');
+            }
+          }, 120);
+        });
+      }
+
+      function renderStudioView(main) {
+        const selfCh = getChannel('ch-self');
+        const myVideos = getAllVideos().filter((v) => v.channelId === 'ch-self');
+        const allComments = Object.values(state.commentsByVideo || {}).flat();
+        const bars = [
+          { lbl: 'Mon', val: 45 }, { lbl: 'Tue', val: 62 }, { lbl: 'Wed', val: 54 },
+          { lbl: 'Thu', val: 78 }, { lbl: 'Fri', val: 90 }, { lbl: 'Sat', val: 84 }, { lbl: 'Sun', val: 70 }
+        ];
+
+        main.innerHTML = `
+          <div class="section-header">
+            <h1 class="section-title">🎛️ VYBE Studio — Creator Dashboard</h1>
+            <button type="button" class="btn btn-primary btn-sm" id="studioUploadBtn">+ Upload Video</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div style="font-size:0.8rem;color:var(--text-muted);">Total Views</div>
+              <div class="kpi-val">${formatViews(selfCh.totalViews).replace(' views', '')}</div>
+            </div>
+            <div class="kpi-card">
+              <div style="font-size:0.8rem;color:var(--text-muted);">Subscribers</div>
+              <div class="kpi-val">${(selfCh.subscribers + (state.subscriptions || []).length).toLocaleString()}</div>
+            </div>
+            <div class="kpi-card">
+              <div style="font-size:0.8rem;color:var(--text-muted);">Uploaded Videos</div>
+              <div class="kpi-val">${myVideos.length}</div>
+            </div>
+            <div class="kpi-card">
+              <div style="font-size:0.8rem;color:var(--text-muted);">Watch Time (Demo)</div>
+              <div class="kpi-val">1,420 hrs</div>
+            </div>
+          </div>
+
+          <div class="watch-layout" style="margin-bottom:22px;">
+            <div class="surface-card">
+              <h3 style="font-weight:700;margin-bottom:8px;">Weekly Views Analytics (Demo)</h3>
+              <div class="bar-chart">
+                ${bars.map((b) => `
+                  <div class="bar-col">
+                    <div class="bar-fill" style="height:${b.val}%;"></div>
+                    <span class="bar-lbl">${b.lbl}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="surface-card">
+              <h3 style="font-weight:700;margin-bottom:10px;">Channel Customization</h3>
+              <div class="form-group">
+                <label class="form-label" for="studioChName">Channel Name</label>
+                <input type="text" id="studioChName" class="form-control" value="${escapeHtml(selfCh.name)}" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="studioChDesc">Channel Description</label>
+                <input type="text" id="studioChDesc" class="form-control" value="${escapeHtml(selfCh.description)}" />
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="saveChCustomBtn">Save Channel Info</button>
+            </div>
+          </div>
+
+          <div class="surface-card" style="margin-bottom:22px;">
+            <h3 style="font-weight:700;margin-bottom:12px;">Your Videos Management</h3>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              ${myVideos.length ? myVideos.map((v) => `
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border-radius:8px;background:var(--bg-app);flex-wrap:wrap;">
+                  <div>
+                    <div style="font-weight:600;">${escapeHtml(v.title)}</div>
+                    <div style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(v.category || 'General')} • ${escapeHtml(v.visibility || 'Public')}</div>
+                  </div>
+                  <div style="display:flex;gap:8px;">
+                    <button type="button" class="btn btn-secondary btn-sm st-edit-btn" data-id="${escapeHtml(v.id)}">Edit Title</button>
+                    <button type="button" class="btn btn-secondary btn-sm st-del-btn" data-id="${escapeHtml(v.id)}">Delete</button>
+                  </div>
+                </div>
+              `).join('') : '<p style="color:var(--text-secondary);font-size:0.88rem;">No custom videos yet. Use Upload Video to add one.</p>'}
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <h3 style="font-weight:700;margin-bottom:10px;">Recent Comments (${allComments.length})</h3>
+            ${allComments.slice(0, 5).map((c) => `
+              <div style="padding:8px 0;border-bottom:1px solid var(--border-subtle);font-size:0.86rem;">
+                <strong>${escapeHtml(c.author)}</strong>: ${escapeHtml(c.text)}
+              </div>
+            `).join('') || '<p style="font-size:0.86rem;color:var(--text-muted);">No comments yet.</p>'}
+          </div>
+        `;
+
+        document.getElementById('studioUploadBtn')?.addEventListener('click', () => navigateTo('upload'));
+
+        document.getElementById('saveChCustomBtn')?.addEventListener('click', () => {
+          const n = document.getElementById('studioChName')?.value.trim();
+          const d = document.getElementById('studioChDesc')?.value.trim();
+          if (n) selfCh.name = n;
+          if (d) selfCh.description = d;
+          showToast('Channel customization updated');
+          renderStudioView(main);
+        });
+
+        document.querySelectorAll('.st-edit-btn').forEach((b) => {
+          b.addEventListener('click', () => {
+            const id = b.getAttribute('data-id');
+            const vid = (state.customVideos || []).find((x) => x.id === id);
+            if (vid) {
+              vid.title = `${vid.title} (Updated)`;
+              saveState();
+              renderStudioView(main);
+            }
+          });
+        });
+
+        document.querySelectorAll('.st-del-btn').forEach((b) => {
+          b.addEventListener('click', () => {
+            const id = b.getAttribute('data-id');
+            state.customVideos = (state.customVideos || []).filter((x) => x.id !== id);
+            saveState();
+            showToast('Video removed');
+            renderStudioView(main);
+          });
+        });
+      }
+
+      /* =====================================================================
+         SEARCH, AUTOCOMPLETE, FILTERS & SORTING
+         ===================================================================== */
+      function runSearchMatches(query, filters) {
+        const q = (query || '').trim().toLowerCase();
+        const all = getAllVideos();
+        let results = all.filter((v) => {
+          const ch = getChannel(v.channelId);
+          const hay = [
+            v.title, v.description, ch.name, ch.handle, v.category, ...(v.tags || [])
+          ].join(' ').toLowerCase();
+          const matchesQuery = !q || hay.includes(q);
+          const matchesType = filters.type === 'all'
+            || (filters.type === 'shorts' && v.isShort)
+            || (filters.type === 'videos' && !v.isShort);
+          const matchesCat = filters.category === 'All' || v.category === filters.category;
+          const matchesDate = filters.uploadDate === 'any'
+            || (filters.uploadDate === 'week' && (v.uploadedDaysAgo || 99) <= 7)
+            || (filters.uploadDate === 'month' && (v.uploadedDaysAgo || 99) <= 30);
+          const matchesDur = filters.duration === 'any'
+            || (filters.duration === 'short' && (v.durationSec || 0) < 120)
+            || (filters.duration === 'medium' && (v.durationSec || 0) >= 120 && (v.durationSec || 0) <= 1200)
+            || (filters.duration === 'long' && (v.durationSec || 0) > 1200);
+          return matchesQuery && matchesType && matchesCat && matchesDate && matchesDur;
+        });
+
+        if (filters.sort === 'views') {
+          results = results.sort((a, b) => (b.views || 0) - (a.views || 0));
+        } else if (filters.sort === 'recent') {
+          results = results.sort((a, b) => (a.uploadedDaysAgo || 99) - (b.uploadedDaysAgo || 99));
+        }
+        return results;
+      }
+
+      function renderSearchView(main) {
+        const f = state.searchFilters || { uploadDate: 'any', duration: 'any', type: 'all', category: 'All', sort: 'relevance' };
+        const results = runSearchMatches(state.searchQuery, f);
+
+        main.innerHTML = `
+          <div class="section-header">
+            <h1 class="section-title">Search Results${state.searchQuery ? ` for “${escapeHtml(state.searchQuery)}”` : ''} (${results.length})</h1>
+          </div>
+
+          <div class="surface-card" style="margin-bottom:20px;">
+            <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="fltType">Content Type</label>
+                <select id="fltType" class="form-control">
+                  <option value="all" ${f.type === 'all' ? 'selected' : ''}>All</option>
+                  <option value="videos" ${f.type === 'videos' ? 'selected' : ''}>Videos</option>
+                  <option value="shorts" ${f.type === 'shorts' ? 'selected' : ''}>Shorts</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="fltCat">Category</label>
+                <select id="fltCat" class="form-control">
+                  ${CATEGORIES.map((c) => `<option value="${escapeHtml(c)}" ${f.category === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="fltDate">Upload Date</label>
+                <select id="fltDate" class="form-control">
+                  <option value="any" ${f.uploadDate === 'any' ? 'selected' : ''}>Any Time</option>
+                  <option value="week" ${f.uploadDate === 'week' ? 'selected' : ''}>This Week</option>
+                  <option value="month" ${f.uploadDate === 'month' ? 'selected' : ''}>This Month</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="fltDur">Duration</label>
+                <select id="fltDur" class="form-control">
+                  <option value="any" ${f.duration === 'any' ? 'selected' : ''}>Any Duration</option>
+                  <option value="short" ${f.duration === 'short' ? 'selected' : ''}>Under 2 min</option>
+                  <option value="medium" ${f.duration === 'medium' ? 'selected' : ''}>2 – 20 min</option>
+                  <option value="long" ${f.duration === 'long' ? 'selected' : ''}>Over 20 min</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="fltSort">Sort By</label>
+                <select id="fltSort" class="form-control">
+                  <option value="relevance" ${f.sort === 'relevance' ? 'selected' : ''}>Most Relevant</option>
+                  <option value="views" ${f.sort === 'views' ? 'selected' : ''}>Most Viewed</option>
+                  <option value="recent" ${f.sort === 'recent' ? 'selected' : ''}>Recently Uploaded</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-grid" id="searchResultsGrid"></div>
+        `;
+
+        ['fltType', 'fltCat', 'fltDate', 'fltDur', 'fltSort'].forEach((id) => {
+          document.getElementById(id)?.addEventListener('change', () => {
+            state.searchFilters = {
+              type: document.getElementById('fltType')?.value || 'all',
+              category: document.getElementById('fltCat')?.value || 'All',
+              uploadDate: document.getElementById('fltDate')?.value || 'any',
+              duration: document.getElementById('fltDur')?.value || 'any',
+              sort: document.getElementById('fltSort')?.value || 'relevance'
+            };
+            saveState();
+            renderSearchView(main);
+          });
+        });
+
+        const grid = document.getElementById('searchResultsGrid');
+        if (!results.length) {
+          grid.innerHTML = `<div class="surface-card" style="grid-column:1/-1;">No matching videos found. Try clearing filters or another keyword.</div>`;
+        }
+        results.forEach((v) => grid?.appendChild(buildVideoCard(v)));
+      }
+
+      /* =====================================================================
+         AUTH, SETTINGS, INFO & 404 VIEWS
+         ===================================================================== */
+      function renderLoginView(main) {
+        main.innerHTML = `
+          <div class="surface-card" style="max-width:440px;margin:24px auto;">
+            <h1 style="font-size:1.3rem;font-weight:800;margin-bottom:6px;">Sign In to VYBE</h1>
+            <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:16px;">Demo session handling only — never enter sensitive real passwords in local demos.</p>
+            <form id="loginForm">
+              <div class="form-group">
+                <label class="form-label" for="loginEmail">Email or Username</label>
+                <input type="text" id="loginEmail" class="form-control" value="${escapeHtml(state.user?.email || 'alex@vybe.tv')}" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="loginPass">Password</label>
+                <input type="password" id="loginPass" class="form-control" placeholder="••••••••" required />
+              </div>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;margin-bottom:14px;">
+                <input type="checkbox" id="loginRemember" checked /> Remember me
+              </label>
+              <button type="submit" class="btn btn-primary" style="width:100%;margin-bottom:10px;">Sign In</button>
+              <button type="button" class="btn btn-secondary" style="width:100%;margin-bottom:12px;" id="googleDemoBtn">Continue with Google (OAuth Not Configured in Demo)</button>
+            </form>
+            <div style="display:flex;justify-content:space-between;font-size:0.82rem;">
+              <button type="button" style="color:var(--accent-secondary);" id="forgotPassBtn">Forgot password?</button>
+              <button type="button" style="color:var(--accent-primary);font-weight:600;" id="goRegisterBtn">Create account</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('loginForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const idVal = document.getElementById('loginEmail')?.value.trim() || 'alex@vybe.tv';
+          state.user = {
+            ...(state.user || {}),
+            signedIn: true,
+            email: idVal.includes('@') ? idVal : (state.user?.email || 'alex@vybe.tv')
+          };
+          saveState();
+          showToast('Signed in to demo session');
+          navigateTo('you');
+        });
+
+        document.getElementById('googleDemoBtn')?.addEventListener('click', () => {
+          showToast('Google Sign-In requires backend OAuth client configuration.');
+        });
+        document.getElementById('forgotPassBtn')?.addEventListener('click', () => {
+          showToast('Password reset requires a backend auth service.');
+        });
+        document.getElementById('goRegisterBtn')?.addEventListener('click', () => navigateTo('register'));
+      }
+
+      function renderRegisterView(main) {
+        main.innerHTML = `
+          <div class="surface-card" style="max-width:520px;margin:24px auto;">
+            <h1 style="font-size:1.3rem;font-weight:800;margin-bottom:6px;">Create Your VYBE Account</h1>
+            <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:16px;">Demo profile creation stored locally in your browser.</p>
+            <form id="registerForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="regFirst">First Name *</label>
+                  <input type="text" id="regFirst" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="regLast">Last Name *</label>
+                  <input type="text" id="regLast" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="regUser">Username *</label>
+                  <input type="text" id="regUser" class="form-control" placeholder="@creator" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="regEmail">Email *</label>
+                  <input type="email" id="regEmail" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="regPass">Password *</label>
+                  <input type="password" id="regPass" class="form-control" minlength="6" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="regConfirm">Confirm Password *</label>
+                  <input type="password" id="regConfirm" class="form-control" minlength="6" required />
+                </div>
+              </div>
+              <div id="regErrorMsg" style="color:var(--accent-primary);font-size:0.82rem;margin-bottom:10px;"></div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Create Account</button>
+            </form>
+          </div>
+        `;
+
+        document.getElementById('registerForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const firstName = document.getElementById('regFirst')?.value.trim();
+          const lastName = document.getElementById('regLast')?.value.trim();
+          const rawUser = document.getElementById('regUser')?.value.trim();
+          const email = document.getElementById('regEmail')?.value.trim();
+          const pass = document.getElementById('regPass')?.value;
+          const confirm = document.getElementById('regConfirm')?.value;
+          const errEl = document.getElementById('regErrorMsg');
+
+          if (pass !== confirm) {
+            if (errEl) errEl.textContent = 'Passwords do not match.';
+            return;
+          }
+          const handle = rawUser.startsWith('@') ? rawUser : `@${rawUser}`;
+          state.user = {
+            signedIn: true,
+            firstName,
+            lastName,
+            username: handle,
+            email,
+            avatar: `https://UZB_YT_TDM=${encodeURIComponent(firstName.slice(0, 2).toUpperCase())}`
+          };
+          saveState();
+          showToast('Demo profile created');
+          navigateTo('you');
+        });
+      }
+
+      function renderSettingsView(main) {
+        main.innerHTML = `
+          <div class="section-header">
+            <h1 class="section-title">⚙️ Settings &amp; Preferences</h1>
+          </div>
+          <div class="surface-card" style="max-width:620px;display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div>
+                <div style="font-weight:600;">Appearance Theme</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);">Current: ${escapeHtml(state.theme)}</div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="setThemeBtn">Switch Theme</button>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div>
+                <div style="font-weight:600;">Ambient Player Glow</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);">Soft gradient aura around watch player</div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="setAmbientBtn">${state.ambientGlow ? 'Enabled' : 'Disabled'}</button>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div>
+                <div style="font-weight:600;">Record Watch History</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);">Save watched items locally in browser storage</div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="setHistBtn">${state.privacySettings?.saveHistory ? 'Enabled' : 'Disabled'}</button>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border-subtle);">
+              <div>
+                <div style="font-weight:600;">Reset Demo Data</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);">Restore default VYBE state</div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="resetAllStateBtn">Reset All</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('setThemeBtn')?.addEventListener('click', () => {
+          state.theme = state.theme === 'dark' ? 'light' : 'dark';
+          saveState();
+          renderSettingsView(main);
+        });
+        document.getElementById('setAmbientBtn')?.addEventListener('click', () => {
+          state.ambientGlow = !state.ambientGlow;
+          saveState();
+          renderSettingsView(main);
+        });
+        document.getElementById('setHistBtn')?.addEventListener('click', () => {
+          state.privacySettings = { ...(state.privacySettings || {}), saveHistory: !state.privacySettings?.saveHistory };
+          saveState();
+          renderSettingsView(main);
+        });
+        document.getElementById('resetAllStateBtn')?.addEventListener('click', () => {
+          localStorage.removeItem(STORAGE_KEY);
+          state = createDefaultState();
+          saveState();
+          showToast('VYBE demo state reset');
+          navigateTo('home');
+        });
+      }
+
+      function renderInfoPage(main, title, bodyText) {
+        main.innerHTML = `
+          <div class="surface-card" style="max-width:640px;">
+            <h1 style="font-size:1.25rem;font-weight:800;margin-bottom:10px;">${escapeHtml(title)}</h1>
+            <p style="color:var(--text-secondary);line-height:1.6;">${escapeHtml(bodyText)}</p>
+          </div>
+        `;
+      }
+
+      function renderHelpArchitectureView(main) {
+        main.innerHTML = `
+          <div class="surface-card" style="max-width:740px;">
+            <h1 style="font-size:1.3rem;font-weight:800;margin-bottom:10px;">VYBE Architecture &amp; Demo Scope</h1>
+            <p style="color:var(--text-secondary);margin-bottom:12px;">
+              This frontend build runs in a single HTML file using Vanilla JavaScript and <code>localStorage</code> for client-side state, playlists, subscriptions, history, comments, and local file previews.
+            </p>
+            <p style="color:var(--text-secondary);">
+              A production global video platform additionally requires backend APIs, persistent databases, real authentication/OAuth, object storage, video transcoding, CDN delivery, moderation, and search indexing.
+            </p>
+          </div>
+        `;
+      }
+
+      function renderNotFoundView(main) {
+        main.innerHTML = `
+          <div class="surface-card" style="max-width:520px;margin:32px auto;text-align:center;">
+            <h1 style="font-size:1.5rem;font-weight:800;margin-bottom:8px;">404 — Page Not Found</h1>
+            <p style="color:var(--text-secondary);margin-bottom:16px;">The requested VYBE view could not be found.</p>
+            <button type="button" class="btn btn-primary" id="notFoundHomeBtn">Back to Home</button>
+          </div>
+        `;
+        document.getElementById('notFoundHomeBtn')?.addEventListener('click', () => navigateTo('home'));
+      }
+
+      /* =====================================================================
+         MODALS (PLAYLIST PICKER, SHORT COMMENTS, NOTIFICATIONS, FEEDBACK)
+         ===================================================================== */
+      function openModal(title, renderFn) {
+        const backdrop = document.getElementById('modalBackdrop');
+        const mTitle = document.getElementById('modalTitle');
+        const mBody = document.getElementById('modalBody');
+        if (!backdrop || !mTitle || !mBody) return;
+        mTitle.textContent = title;
+        mBody.innerHTML = '';
+        renderFn(mBody, closeModal);
+        backdrop.classList.add('open');
+      }
+
+      function closeModal() {
+        document.getElementById('modalBackdrop')?.classList.remove('open');
+      }
+
+      function openPlaylistModal(videoId) {
+        openModal('Add to Playlist', (body, done) => {
+          const pls = state.playlists || [];
+          body.innerHTML = `
+            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
+              ${pls.map((pl) => {
+                const exists = (pl.videoIds || []).includes(videoId);
+                return `
+                  <label style="display:flex;align-items:center;justify-content:space-between;padding:10px;border-radius:8px;background:var(--bg-app);cursor:pointer;">
+                    <span><strong>${escapeHtml(pl.title)}</strong> <span style="font-size:0.76rem;color:var(--text-muted);">(${escapeHtml(pl.privacy)})</span></span>
+                    <input type="checkbox" data-pl-chk="${escapeHtml(pl.id)}" ${exists ? 'checked' : ''} />
+                  </label>
+                `;
+              }).join('')}
+            </div>
+            <div style="display:flex;gap:8px;">
+              <input type="text" id="quickPlName" class="form-control" placeholder="New playlist title..." />
+              <button type="button" class="btn btn-secondary btn-sm" id="quickPlAddBtn">Add</button>
+            </div>
+          `;
+
+          body.querySelectorAll('[data-pl-chk]').forEach((chk) => {
+            chk.addEventListener('change', () => {
+              const plId = chk.getAttribute('data-pl-chk');
+              const pl = state.playlists.find((p) => p.id === plId);
+              if (!pl) return;
+              const set = new Set(pl.videoIds || []);
+              if (chk.checked) set.add(videoId);
+              else set.delete(videoId);
+              pl.videoIds = Array.from(set);
+              saveState();
+              showToast(chk.checked ? `Added to ${pl.title}` : `Removed from ${pl.title}`);
+            });
+          });
+
+          body.querySelector('#quickPlAddBtn')?.addEventListener('click', () => {
+            const name = body.querySelector('#quickPlName')?.value.trim();
+            if (!name) return;
+            state.playlists.push({ id: `pl-${Date.now()}`, title: name, description: '', privacy: 'Public', videoIds: [videoId] });
+            saveState();
+            showToast(`Created "${name}"`);
+            done();
+          });
+        });
+      }
+
+      function openShortCommentsModal(shortItem, onUpdate) {
+        openModal(`Comments • ${shortItem.title}`, (body) => {
+          const list = ((state.commentsByVideo || {})[shortItem.id] || []).slice();
+          body.innerHTML = `
+            <form id="shortCommentForm" style="display:flex;gap:8px;margin-bottom:14px;">
+              <input type="text" id="shortCommentInput" class="form-control" placeholder="Add a comment on this Short..." required />
+              <button type="submit" class="btn btn-primary btn-sm">Post</button>
+            </form>
+            <div id="shortCommentsList" style="display:flex;flex-direction:column;gap:10px;">
+              ${list.map((c) => `
+                <div style="padding:8px 10px;border-radius:8px;background:var(--bg-app);font-size:0.86rem;">
+                  <strong>${escapeHtml(c.author)}</strong>: ${escapeHtml(c.text)}
+                </div>
+              `).join('') || '<p style="font-size:0.84rem;color:var(--text-muted);">No comments yet.</p>'}
+            </div>
+          `;
+
+          body.querySelector('#shortCommentForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const inp = body.querySelector('#shortCommentInput');
+            const text = inp?.value.trim();
+            if (!text) return;
+            const cur = (state.commentsByVideo || {})[shortItem.id] || [];
+            cur.unshift({
+              id: `sc-${Date.now()}`,
+              author: state.user?.firstName || 'VYBE User',
+              text,
+              likes: 0,
+              createdAt: 'Just now',
+              replies: []
+            });
+            state.commentsByVideo = { ...(state.commentsByVideo || {}), [shortItem.id]: cur };
+            saveState();
+            if (onUpdate) onUpdate();
+            openShortCommentsModal(shortItem, onUpdate);
+          });
+        });
+      }
+
+      function openReportModal(subjectTitle) {
+        openModal('Report Content', (body, done) => {
+          body.innerHTML = `
+            <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:12px;">Reporting: <strong>${escapeHtml(subjectTitle)}</strong></p>
+            <div class="form-group">
+              <label class="form-label" for="repReason">Reason</label>
+              <select id="repReason" class="form-control">
+                <option>Spam or misleading</option>
+                <option>Copyright / media issue</option>
+                <option>Harmful or inappropriate content</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="submitReportBtn">Submit Report</button>
+          `;
+          body.querySelector('#submitReportBtn')?.addEventListener('click', () => {
+            showToast('Report logged locally for demo review');
+            done();
+          });
+        });
+      }
+
+      function openNotificationsModal() {
+        openModal('Notifications', (body) => {
+          const items = state.notifications || [];
+          body.innerHTML = `
+            <div style="display:flex;gap:8px;margin-bottom:12px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="markAllReadBtn">Mark All Read</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="clearNotifBtn">Clear All</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              ${items.map((n) => `
+                <div style="padding:10px;border-radius:8px;background:${n.read ? 'var(--bg-app)' : 'var(--bg-hover)'};font-size:0.86rem;">
+                  <div>${escapeHtml(n.text)}</div>
+                  <div style="font-size:0.74rem;color:var(--text-muted);margin-top:4px;">${escapeHtml(n.time)}</div>
+                </div>
+              `).join('') || '<p style="font-size:0.84rem;color:var(--text-muted);">No notifications.</p>'}
+            </div>
+          `;
+
+          body.querySelector('#markAllReadBtn')?.addEventListener('click', () => {
+            state.notifications = (state.notifications || []).map((n) => ({ ...n, read: true }));
+            saveState();
+            updateNotifBadge();
+            openNotificationsModal();
+          });
+
+          body.querySelector('#clearNotifBtn')?.addEventListener('click', () => {
+            state.notifications = [];
+            saveState();
+            updateNotifBadge();
+            openNotificationsModal();
+          });
+        });
+      }
+
+      /* =====================================================================
+         GLOBAL EVENT LISTENERS & INITIALIZATION
+         ===================================================================== */
+      function initGlobalEvents() {
+        document.getElementById('hamburgerBtn')?.addEventListener('click', () => {
+          const sidebar = document.getElementById('sidebar');
+          const backdrop = document.getElementById('drawerBackdrop');
+          if (window.innerWidth <= 1024) {
+            const willOpen = !sidebar?.classList.contains('mobile-open');
+            sidebar?.classList.toggle('mobile-open', willOpen);
+            backdrop?.classList.toggle('open', willOpen);
+          } else {
+            state.sidebarCollapsed = !state.sidebarCollapsed;
+            saveState();
+            renderRoute();
+          }
+        });
+
+        document.getElementById('drawerBackdrop')?.addEventListener('click', () => {
+          document.getElementById('sidebar')?.classList.remove('mobile-open');
+          document.getElementById('drawerBackdrop')?.classList.remove('open');
+        });
+
+        document.getElementById('brandHomeLink')?.addEventListener('click', (e) => {
+          e.preventDefault();
+          state.category = 'All';
+          navigateTo('home');
+        });
+
+        document.querySelectorAll('#sidebar .nav-item[data-route]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const route = btn.getAttribute('data-route');
+            const category = btn.getAttribute('data-category');
+            const channelId = btn.getAttribute('data-channel');
+            navigateTo(route, { category: category || undefined, channelId: channelId || undefined });
+          });
+        });
+
+        document.getElementById('sidebarFeedbackBtn')?.addEventListener('click', () => {
+          openModal('Send Feedback to VYBE', (body, done) => {
+            body.innerHTML = `
+              <form id="feedbackForm">
+                <div class="form-group">
+                  <label class="form-label" for="fbText">Your Feedback</label>
+                  <textarea id="fbText" class="form-control" rows="4" placeholder="Tell us what you think..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Send Feedback</button>
+              </form>
+            `;
+            body.querySelector('#feedbackForm')?.addEventListener('submit', (e) => {
+              e.preventDefault();
+              showToast('Thank you for your feedback');
+              done();
+            });
+          });
+        });
+
+        document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
+          state.theme = state.theme === 'dark' ? 'light' : 'dark';
+          saveState();
+          renderRoute();
+        });
+
+        document.getElementById('headerUploadBtn')?.addEventListener('click', () => navigateTo('upload'));
+        document.getElementById('headerNotifBtn')?.addEventListener('click', openNotificationsModal);
+        document.getElementById('voiceSearchBtn')?.addEventListener('click', () => {
+          showToast('Voice search is a UI demo — type keywords in the search bar.');
+        });
+
+        // Search box & live autocomplete
+        const searchInput = document.getElementById('globalSearchInput');
+        const searchClear = document.getElementById('searchClearBtn');
+        const searchSubmit = document.getElementById('searchSubmitBtn');
+        const searchDropdown = document.getElementById('searchDropdown');
+        let searchDebounce;
+
+        const renderSearchDropdown = () => {
+          if (!searchDropdown) return;
+          const q = (searchInput?.value || '').trim().toLowerCase();
+          searchClear?.classList.toggle('visible', Boolean(q));
+
+          const trendingTerms = ['LcfzAoemPFs', 'coding beats', 'Shorts', 'Gaming', 'Travel'];
+          const matchingTitles = q
+            ? getAllVideos().filter((v) => v.title.toLowerCase().includes(q)).slice(0, 4).map((v) => v.title)
+            : [];
+          const recents = state.recentSearches || [];
+
+          searchDropdown.innerHTML = `
+            ${matchingTitles.length ? `
+              <div class="search-dd-section-title"><span>Suggestions</span></div>
+              ${matchingTitles.map((t) => `<button type="button" class="search-dd-item" data-q="${escapeHtml(t)}"><span>🔎 ${escapeHtml(t)}</span></button>`).join('')}
+            ` : ''}
+            ${recents.length ? `
+              <div class="search-dd-section-title">
+                <span>Recent Searches</span>
+                <button type="button" id="clearRecentSearchBtn" style="font-size:0.7rem;color:var(--accent-primary);">Clear</button>
+              </div>
+              ${recents.slice(0, 4).map((t) => `<button type="button" class="search-dd-item" data-q="${escapeHtml(t)}"><span>🕒 ${escapeHtml(t)}</span></button>`).join('')}
+            ` : ''}
+            <div class="search-dd-section-title"><span>Trending Searches</span></div>
+            ${trendingTerms.map((t) => `<button type="button" class="search-dd-item" data-q="${escapeHtml(t)}"><span>🔥 ${escapeHtml(t)}</span></button>`).join('')}
+          `;
+
+          searchDropdown.querySelectorAll('[data-q]').forEach((item) => {
+            item.addEventListener('click', () => {
+              const term = item.getAttribute('data-q') || '';
+              if (searchInput) searchInput.value = term;
+              searchDropdown.classList.remove('open');
+              commitSearch(term);
+            });
+          });
+
+          searchDropdown.querySelector('#clearRecentSearchBtn')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.recentSearches = [];
+            saveState();
+            renderSearchDropdown();
+          });
+        };
+
+        const commitSearch = (term) => {
+          const clean = (term ?? searchInput?.value ?? '').trim();
+          state.searchQuery = clean;
+          if (clean) {
+            state.recentSearches = [clean, ...(state.recentSearches || []).filter((x) => x !== clean)].slice(0, 8);
+          }
+          saveState();
+          navigateTo('search', { query: clean });
+        };
+
+        searchInput?.addEventListener('focus', () => {
+          renderSearchDropdown();
+          searchDropdown?.classList.add('open');
+        });
+
+        searchInput?.addEventListener('input', () => {
+          clearTimeout(searchDebounce);
+          searchDebounce = setTimeout(renderSearchDropdown, 120);
+        });
+
+        searchInput?.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            searchDropdown?.classList.remove('open');
+            commitSearch(searchInput.value);
+          }
+        });
+
+        searchSubmit?.addEventListener('click', () => {
+          searchDropdown?.classList.remove('open');
+          commitSearch(searchInput?.value || '');
+        });
+
+        searchClear?.addEventListener('click', () => {
+          if (searchInput) searchInput.value = '';
+          searchClear.classList.remove('visible');
+          commitSearch('');
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!e.target.closest('.header-center')) {
+            searchDropdown?.classList.remove('open');
+          }
+          if (!e.target.closest('.card-menu-wrap')) {
+            document.querySelectorAll('.card-menu-popover.open').forEach((p) => p.classList.remove('open'));
+          }
+        });
+
+        document.getElementById('modalCloseBtn')?.addEventListener('click', closeModal);
+        document.getElementById('modalBackdrop')?.addEventListener('click', (e) => {
+          if (e.target.id === 'modalBackdrop') closeModal();
+        });
+
+        document.getElementById('miniCloseBtn')?.addEventListener('click', closeMiniPlayer);
+
+        window.addEventListener('resize', () => {
+          if (window.innerWidth > 1024) {
+            document.getElementById('sidebar')?.classList.remove('mobile-open');
+            document.getElementById('drawerBackdrop')?.classList.remove('open');
+          }
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        initGlobalEvents();
+        renderRoute();
+      });
+    })();
+  </script>
+</body>
+</html>
